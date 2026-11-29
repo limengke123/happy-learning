@@ -4112,6 +4112,1242 @@ window.MOMO_DATA = {
         "in_front",
         "behind"
       ]
+    },
+    {
+      "id": "eat",
+      "emoji": "🍽️",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "eat",
+        "praise": "Eat! Well done!",
+        "prompts": [
+          "Eat. Find the picture of eating.",
+          "We put food in our mouth and chew it. Find the picture of eating.",
+          "When you are hungry, you take a bite of your food, chew it slowly, and swallow it down. You do this at the table with a spoon or a fork. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You take a bite, chew, and swallow your food. Find the picture of eating."
+          ],
+          "3": [
+            "At lunch you sit down, take your food, chew it well, and swallow it, bite after bite, until your plate is empty. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "manger",
+        "praise": "Manger ! Bravo !",
+        "prompts": [
+          "Manger. Trouve l'image où on mange.",
+          "On met la nourriture dans la bouche et on la mâche. Trouve l'image où on mange.",
+          "Quand on a faim, on prend une bouchée, on la mâche doucement, puis on l'avale. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On prend une bouchée, on mâche bien, puis on avale. Trouve l'image où on mange."
+          ],
+          "3": [
+            "Au déjeuner, on s'assoit, on mâche bien sa nourriture et on avale, bouchée après bouchée. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "drink",
+      "emoji": "🥤",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "drink",
+        "praise": "Drink! Well done!",
+        "prompts": [
+          "Drink. Find the picture of drinking.",
+          "We lift a cup to our mouth and take a sip. Find the picture of drinking.",
+          "When you are thirsty, you lift your cup, take a sip of water or milk, and swallow it down. You do this slowly, sip after sip, until your cup is empty. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You lift your cup and take a sip of water. Find the picture of drinking."
+          ],
+          "3": [
+            "At the table you take your cup with both hands, take a little sip, swallow, and take another sip until you are not thirsty any more. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "boire",
+        "praise": "Boire ! Bravo !",
+        "prompts": [
+          "Boire. Trouve l'image où on boit.",
+          "On lève un verre à la bouche et on prend une gorgée. Trouve l'image où on boit.",
+          "Quand on a soif, on prend son verre et on prend une gorgée d'eau ou de lait. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On lève son verre et on prend une gorgée d'eau. Trouve l'image où on boit."
+          ],
+          "3": [
+            "À table, on prend son verre à deux mains, on prend une gorgée, on avale, et on recommence. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "walk",
+      "emoji": "🚶",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "walk",
+        "praise": "Walk! Well done!",
+        "prompts": [
+          "Walk. Find the picture of walking.",
+          "We move on our feet, one step at a time. Find the picture of walking.",
+          "You stand up, put one foot in front of the other, and go slowly across the room. You can do this in the house, in the garden, or on the street with a grown-up. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You put one foot in front of the other and go slowly. Find the picture of walking."
+          ],
+          "3": [
+            "To go to the park, you stand up and move with your feet, step after step, slowly and carefully, all the way there. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "marcher",
+        "praise": "Marcher ! Bravo !",
+        "prompts": [
+          "Marcher. Trouve l'image où on marche.",
+          "On avance avec les pieds, un pas après l'autre. Trouve l'image où on marche.",
+          "On se lève, on met un pied devant l'autre, et on avance doucement dans la pièce. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On met un pied devant l'autre et on avance doucement. Trouve l'image où on marche."
+          ],
+          "3": [
+            "Pour aller au parc, on avance avec les pieds, pas après pas, doucement, jusqu'au bout. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "sleep",
+      "emoji": "😴",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "sleep",
+        "praise": "Sleep! Well done!",
+        "prompts": [
+          "Sleep. Find the picture of sleeping.",
+          "We close our eyes and rest in bed at night. Find the picture of sleeping.",
+          "At night you lie down in your bed, close your eyes, and rest quietly until the morning comes. You dream, you breathe slowly, and your body gets strong again. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You lie in bed, close your eyes, and rest. Find the picture of sleeping."
+          ],
+          "3": [
+            "When it is dark and quiet, you climb into bed, pull up the blanket, close your eyes, and rest all night long until the sun comes up. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "dormir",
+        "praise": "Dormir ! Bravo !",
+        "prompts": [
+          "Dormir. Trouve l'image où on dort.",
+          "On ferme les yeux et on se repose dans son lit, la nuit. Trouve l'image où on dort.",
+          "La nuit, on se couche dans son lit, on ferme les yeux, et on se repose jusqu'au matin. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On se couche, on ferme les yeux, et on se repose. Trouve l'image où on dort."
+          ],
+          "3": [
+            "Quand il fait noir, on monte dans son lit, on ferme les yeux, et on se repose toute la nuit. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "wash",
+      "emoji": "🧼",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "wash",
+        "praise": "Wash! Well done!",
+        "prompts": [
+          "Wash. Find the picture of washing.",
+          "We use soap and water to clean our hands. Find the picture of washing.",
+          "When your hands are dirty, you turn on the tap, rub them with soap and water, and rinse them clean. Then you dry them with a towel, and they feel fresh again. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You rub your hands with soap and water until they are clean. Find the picture of washing."
+          ],
+          "3": [
+            "After playing outside, you go to the sink, turn on the water, use soap, rinse your hands, and dry them with a towel. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "se laver",
+        "praise": "Se laver ! Bravo !",
+        "prompts": [
+          "Se laver. Trouve l'image où on se lave.",
+          "On utilise du savon et de l'eau pour nettoyer ses mains. Trouve l'image où on se lave.",
+          "Quand les mains sont sales, on les frotte avec du savon et de l'eau, puis on les rince. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On frotte ses mains avec du savon et de l'eau jusqu'à ce qu'elles soient propres. Trouve l'image où on se lave."
+          ],
+          "3": [
+            "Après avoir joué dehors, on met du savon, on rince ses mains, et on les essuie avec une serviette. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "sing",
+      "emoji": "🎤",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "sing",
+        "praise": "Sing! Well done!",
+        "prompts": [
+          "Sing. Find the picture of singing.",
+          "We make music with our voice, la la la. Find the picture of singing.",
+          "You open your mouth and make a happy tune with your voice, loud or soft, high or low. You can do this with your friends, and everyone can join in. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You make a tune with your voice, la la la. Find the picture of singing."
+          ],
+          "3": [
+            "With your friends you make music with your voice, a happy tune that goes up and down, and you can clap along with it. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "chanter",
+        "praise": "Chanter ! Bravo !",
+        "prompts": [
+          "Chanter. Trouve l'image où on chante.",
+          "On fait de la musique avec sa voix, la la la. Trouve l'image où on chante.",
+          "On fait un air joyeux avec sa voix, fort ou doux, aigu ou grave, avec ses amis. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On fait un air avec sa voix, la la la. Trouve l'image où on chante."
+          ],
+          "3": [
+            "Avec ses amis, on fait de la musique avec sa voix, un air joyeux qui monte et qui descend. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "swim",
+      "emoji": "🏊",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "swim",
+        "praise": "Swim! Well done!",
+        "prompts": [
+          "Swim. Find the picture of swimming.",
+          "We move in the water with our arms and legs. Find the picture of swimming.",
+          "In the pool you kick your legs, move your arms, and float on the water. You wear your bathing suit, and a grown-up stays close to you the whole time. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You kick your legs and move your arms in the water. Find the picture of swimming."
+          ],
+          "3": [
+            "At the pool you splash in the water, move your arms and legs, and float like a little fish, with a grown-up right beside you. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "nager",
+        "praise": "Nager ! Bravo !",
+        "prompts": [
+          "Nager. Trouve l'image où on nage.",
+          "On avance dans l'eau avec les bras et les jambes. Trouve l'image où on nage.",
+          "Dans la piscine, on donne des coups de jambes, on bouge les bras, et on flotte sur l'eau. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On donne des coups de jambes et on bouge les bras dans l'eau. Trouve l'image où on nage."
+          ],
+          "3": [
+            "À la piscine, on fait des éclaboussures, on bouge les bras et les jambes, et on flotte comme un petit poisson. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "draw",
+      "emoji": "✏️",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "draw",
+        "praise": "Draw! Well done!",
+        "prompts": [
+          "Draw. Find the picture of drawing.",
+          "We make lines and shapes on paper with a pencil. Find the picture of drawing.",
+          "You take a pencil, make lines and round shapes on a piece of paper, and add bright colours. Little by little, your picture shows a house, a sun, or a happy face. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You make lines and shapes on paper with a pencil. Find the picture of drawing."
+          ],
+          "3": [
+            "With a crayon you make lines, circles, and bright colours on paper, and slowly a picture appears: a house, a tree, or a smiling sun. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "dessiner",
+        "praise": "Dessiner ! Bravo !",
+        "prompts": [
+          "Dessiner. Trouve l'image où on dessine.",
+          "On trace des lignes et des formes sur du papier avec un crayon. Trouve l'image où on dessine.",
+          "On prend un crayon, on trace des lignes sur une feuille, et on ajoute de belles couleurs. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On trace des lignes et des formes sur du papier avec un crayon. Trouve l'image où on dessine."
+          ],
+          "3": [
+            "Avec un crayon de couleur, on trace des lignes et des ronds, et une image apparaît. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "cook",
+      "emoji": "🍳",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "cook",
+        "praise": "Cook! Well done!",
+        "prompts": [
+          "Cook. Find the picture of cooking.",
+          "We make food in the kitchen with a pot. Find the picture of cooking.",
+          "In the kitchen you stir the food in a big pot, add a little salt, and wait until it smells good. Then you put it on a plate, and everyone can sit down and taste it. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You stir the food in a pot until it smells good. Find the picture of cooking."
+          ],
+          "3": [
+            "With a grown-up you mix the food in a bowl, pour it into a pot, stir it slowly, and wait until it is ready. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "cuisiner",
+        "praise": "Cuisiner ! Bravo !",
+        "prompts": [
+          "Cuisiner. Trouve l'image où on cuisine.",
+          "On prépare à manger dans la cuisine, avec une casserole. Trouve l'image où on cuisine.",
+          "On remue la nourriture dans une casserole, on ajoute du sel, et on attend que ça sente bon. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On remue la nourriture dans la casserole jusqu'à ce que ça sente bon. Trouve l'image où on cuisine."
+          ],
+          "3": [
+            "Avec un adulte, on mélange la nourriture, on la verse dans une casserole, et on remue doucement. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "prepare"
+      ]
+    },
+    {
+      "id": "hide",
+      "emoji": "🙈",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "hide",
+        "praise": "Hide! Well done!",
+        "prompts": [
+          "Hide. Find the picture of hiding.",
+          "We go behind something so nobody can see us. Find the picture of hiding.",
+          "You run behind a big curtain, crouch down low, and stay very quiet. Your friends look all around the room, but they cannot find you at all. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You go behind a curtain and stay very quiet. Find the picture of hiding."
+          ],
+          "3": [
+            "You crouch behind the sofa, hold your breath, and stay still and quiet while your friends look for you all over the room. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "se cacher",
+        "praise": "Se cacher ! Bravo !",
+        "prompts": [
+          "Se cacher. Trouve l'image où on se cache.",
+          "On se met derrière quelque chose pour que personne ne nous voie. Trouve l'image où on se cache.",
+          "On court derrière un grand rideau, on se baisse bien bas, et on reste très silencieux. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On se met derrière un rideau et on reste très silencieux. Trouve l'image où on se cache."
+          ],
+          "3": [
+            "On se baisse derrière le canapé, on retient son souffle, et on reste immobile pendant que les amis cherchent. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "open",
+      "emoji": "🔓",
+      "cat": "action",
+      "pos": "verb",
+      "en": {
+        "phrase": "open",
+        "praise": "Open! Well done!",
+        "prompts": [
+          "Open. Find the picture of opening.",
+          "We move the door so we can go in. Find the picture of opening.",
+          "You turn the handle, push the door, and step into the room. Inside you can see your toys, your books, and the sunshine coming through the window. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You turn the handle and push the door to go in. Find the picture of opening."
+          ],
+          "3": [
+            "You lift the lid of the box, look inside, and find all your toys waiting there for you to play with. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "ouvrir",
+        "praise": "Ouvrir ! Bravo !",
+        "prompts": [
+          "Ouvrir. Trouve l'image où on ouvre.",
+          "On pousse la porte pour pouvoir entrer. Trouve l'image où on ouvre.",
+          "On tourne la poignée, on pousse la porte, et on entre dans la pièce. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On tourne la poignée et on pousse la porte pour entrer. Trouve l'image où on ouvre."
+          ],
+          "3": [
+            "On soulève le couvercle de la boîte, on regarde dedans, et on y trouve tous ses jouets. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "big",
+      "emoji": "🐋",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "big",
+        "praise": "Big! Well done!",
+        "prompts": [
+          "Big. Find the big whale.",
+          "It is very large, much larger than a fish. Find the big whale.",
+          "This animal is huge, much larger than a car, and it lives in the deep sea. It moves slowly through the water, and when it breathes, a tall spray shoots up high. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is very large and lives in the deep sea. Find the big whale."
+          ],
+          "3": [
+            "In the sea there is an animal as long as a bus, with a wide tail, and it swims slowly through the deep blue water. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "grand",
+        "praise": "Grand ! Bravo !",
+        "prompts": [
+          "Grand. Trouve la grande baleine.",
+          "C'est très large, beaucoup plus large qu'un poisson. Trouve la grande baleine.",
+          "Cet animal est immense, plus long qu'une voiture, et il vit dans la mer profonde. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est très large et ça vit dans la mer profonde. Trouve la grande baleine."
+          ],
+          "3": [
+            "Dans la mer, il y a un animal long comme un bus, avec une large queue, et il nage lentement. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "small"
+      ]
+    },
+    {
+      "id": "small",
+      "emoji": "🐜",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "small",
+        "praise": "Small! Well done!",
+        "prompts": [
+          "Small. Find the small ant.",
+          "It is very tiny, much smaller than a bee. Find the small ant.",
+          "This tiny insect is tinier than your fingernail, and it walks in a long line with its friends. It can carry a crumb much heavier than itself, all the way home. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is very tiny and walks in a long line. Find the small ant."
+          ],
+          "3": [
+            "Look closely at the ground: a tiny insect, tinier than a grain of rice, is carrying a crumb home with all its friends. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "petit",
+        "praise": "Petit ! Bravo !",
+        "prompts": [
+          "Petit. Trouve la petite fourmi.",
+          "C'est très minuscule, beaucoup plus minuscule qu'une abeille. Trouve la petite fourmi.",
+          "Ce minuscule insecte tient sur ton ongle, et il avance en file avec ses amis. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est très minuscule et ça avance en file. Trouve la petite fourmi."
+          ],
+          "3": [
+            "Regarde bien par terre : un minuscule insecte porte une miette jusqu'à la maison avec ses amis. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "big"
+      ]
+    },
+    {
+      "id": "hot",
+      "emoji": "🔥",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "hot",
+        "praise": "Hot! Well done!",
+        "prompts": [
+          "Hot. Find the hot soup.",
+          "It is very warm and it can burn your tongue. Find the hot soup.",
+          "This food is fresh from the pot, and steam is rising from the bowl. If you touch it, it burns your fingers, so you must blow on it first and wait a little. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "Steam is rising from the bowl, and it can burn. Find the hot soup."
+          ],
+          "3": [
+            "Fresh from the pot, this food is steaming in its bowl, and you must blow on your spoon and wait before you taste it. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "chaud",
+        "praise": "Chaud ! Bravo !",
+        "prompts": [
+          "Chaud. Trouve la soupe chaude.",
+          "C'est très brûlant, et ça peut brûler la langue. Trouve la soupe chaude.",
+          "Ce plat sort de la casserole, et de la vapeur monte du bol. Si on le touche, ça brûle les doigts. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "De la vapeur monte du bol, et ça peut brûler. Trouve la soupe chaude."
+          ],
+          "3": [
+            "Tout juste sorti de la casserole, ce plat fume dans son bol, et il faut souffler avant de goûter. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "cold"
+      ]
+    },
+    {
+      "id": "cold",
+      "emoji": "🥶",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "cold",
+        "praise": "Cold! Well done!",
+        "prompts": [
+          "Cold. Find the cold ice.",
+          "It is very chilly and it makes you shiver. Find the cold ice.",
+          "This cube feels freezing when you hold it, and it melts into water in your hand. In winter it falls from the sky, and children love to catch it on their tongues. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It feels freezing and melts into water. Find the cold ice."
+          ],
+          "3": [
+            "On a winter day this feels icy in your hand, it makes you shiver, and it turns into drops of water when the sun warms it up. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "froid",
+        "praise": "Froid ! Bravo !",
+        "prompts": [
+          "Froid. Trouve la glace froide.",
+          "C'est très glacial et ça fait frissonner. Trouve la glace froide.",
+          "Ce cube est glacial quand on le tient, et il fond en eau dans la main. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est glacial et ça fond en eau. Trouve la glace froide."
+          ],
+          "3": [
+            "Un jour d'hiver, c'est glacé dans la main, ça fait frissonner, et ça devient des gouttes d'eau. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "hot"
+      ]
+    },
+    {
+      "id": "soft",
+      "emoji": "🧸",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "soft",
+        "praise": "Soft! Well done!",
+        "prompts": [
+          "Soft. Find the soft teddy.",
+          "It is fluffy and gentle to touch. Find the soft teddy.",
+          "This toy feels fluffy and gentle when you hug it, and it is warm and cosy in your arms. You can cuddle it in bed, and it makes you feel calm and safe. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It feels fluffy and gentle when you hug it. Find the soft teddy."
+          ],
+          "3": [
+            "You can hug this toy in bed, it is fluffy like a cloud, and it feels warm and gentle against your cheek. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "doux",
+        "praise": "Doux ! Bravo !",
+        "prompts": [
+          "Doux. Trouve le doudou doux.",
+          "C'est moelleux et agréable au toucher. Trouve le doudou doux.",
+          "Ce jouet est moelleux et agréable quand on le serre dans ses bras, et il est chaud et réconfortant. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est moelleux et agréable quand on le serre dans ses bras. Trouve le doudou doux."
+          ],
+          "3": [
+            "On peut serrer ce jouet dans son lit, il est moelleux comme un nuage, et il est chaud et agréable. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "happy",
+      "emoji": "😄",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "happy",
+        "praise": "Happy! Well done!",
+        "prompts": [
+          "Happy. Find the happy face.",
+          "This face is smiling and full of joy. Find the happy face.",
+          "This face has a big smile, bright eyes, and rosy cheeks. When you see it, you want to laugh, clap your hands, and jump up with joy. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "This face is smiling, with bright eyes. Find the happy face."
+          ],
+          "3": [
+            "Look at this face: it smiles widely, its eyes shine, and it makes everyone around it want to laugh too. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "content",
+        "praise": "Content ! Bravo !",
+        "prompts": [
+          "Content. Trouve le visage content.",
+          "Ce visage sourit et il est plein de joie. Trouve le visage content.",
+          "Ce visage a un large sourire, des yeux brillants et des joues roses, et il donne envie de rire. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Ce visage sourit, avec des yeux brillants. Trouve le visage content."
+          ],
+          "3": [
+            "Regarde ce visage : il sourit très fort, ses yeux brillent, et il donne envie de rire à tout le monde. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "red",
+      "emoji": "🔴",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "red",
+        "praise": "Red! Well done!",
+        "prompts": [
+          "Red. Find the red circle.",
+          "This colour is the colour of a strawberry. Find the red circle.",
+          "This is the colour of a ripe strawberry, a shiny apple, and a big fire truck. You can see it on a stop sign, and on a ladybird's back. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "This is the colour of a strawberry and an apple. Find the red circle."
+          ],
+          "3": [
+            "Think of a strawberry, a fire truck, and a stop sign: they all share this bright colour that stands out everywhere. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "rouge",
+        "praise": "Rouge ! Bravo !",
+        "prompts": [
+          "Rouge. Trouve le cercle rouge.",
+          "C'est la couleur d'une fraise. Trouve le cercle rouge.",
+          "C'est la couleur d'une fraise mûre, d'une pomme brillante et d'un camion de pompiers. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est la couleur d'une fraise et d'une pomme. Trouve le cercle rouge."
+          ],
+          "3": [
+            "Pense à une fraise, à un camion de pompiers et à un panneau stop : ils ont tous cette couleur vive. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "blue",
+        "yellow"
+      ]
+    },
+    {
+      "id": "blue",
+      "emoji": "🔵",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "blue",
+        "praise": "Blue! Well done!",
+        "prompts": [
+          "Blue. Find the blue circle.",
+          "This colour is the colour of the sky. Find the blue circle.",
+          "This is the colour of the clear sky on a sunny day, and of the deep sea where fishes swim. You can see it on a whale, and on a pair of jeans. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "This is the colour of the sky and the sea. Find the blue circle."
+          ],
+          "3": [
+            "Think of the sky, the sea, and a whale: they all share this calm colour that you see on sunny days. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "bleu",
+        "praise": "Bleu ! Bravo !",
+        "prompts": [
+          "Bleu. Trouve le cercle bleu.",
+          "C'est la couleur du ciel. Trouve le cercle bleu.",
+          "C'est la couleur du ciel clair par beau temps, et de la mer profonde où nagent les poissons. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est la couleur du ciel et de la mer. Trouve le cercle bleu."
+          ],
+          "3": [
+            "Pense au ciel, à la mer et à une baleine : ils ont tous cette couleur calme qu'on voit souvent. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "red",
+        "yellow"
+      ]
+    },
+    {
+      "id": "yellow",
+      "emoji": "🟡",
+      "cat": "describe",
+      "pos": "adj",
+      "en": {
+        "phrase": "yellow",
+        "praise": "Yellow! Well done!",
+        "prompts": [
+          "Yellow. Find the yellow circle.",
+          "This colour is the colour of the sun. Find the yellow circle.",
+          "This is the colour of the bright sun, a ripe banana, and a little duck. You can see it on a school bus, and on a flower in the garden. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "This is the colour of the sun and a banana. Find the yellow circle."
+          ],
+          "3": [
+            "Think of the sun, a banana, and a little duck: they all share this sunny colour that makes you think of summer. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "jaune",
+        "praise": "Jaune ! Bravo !",
+        "prompts": [
+          "Jaune. Trouve le cercle jaune.",
+          "C'est la couleur du soleil. Trouve le cercle jaune.",
+          "C'est la couleur du soleil brillant, d'une banane mûre et d'un petit canard. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est la couleur du soleil et d'une banane. Trouve le cercle jaune."
+          ],
+          "3": [
+            "Pense au soleil, à une banane et à un petit canard : ils ont tous cette couleur ensoleillée. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "id": "bread",
+      "emoji": "🍞",
+      "cat": "food",
+      "pos": "noun",
+      "en": {
+        "phrase": "bread",
+        "praise": "Bread! Well done!",
+        "prompts": [
+          "Bread. Find the bread.",
+          "It is soft and golden, and we eat it with butter. Find the bread.",
+          "This food comes from the bakery in a long loaf, and you can cut it into slices. You can spread butter or jam on it, and it tastes best when it is warm and fresh. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It comes from the bakery and we spread butter on it. Find the bread."
+          ],
+          "3": [
+            "At breakfast you can take a slice of this food, spread jam on it, and crunch it slowly with your milk. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "du pain",
+        "praise": "Du pain ! Bravo !",
+        "prompts": [
+          "Du pain. Trouve le pain.",
+          "C'est moelleux et doré, et on le mange avec du beurre. Trouve le pain.",
+          "Cet aliment vient de la boulangerie, et on peut le couper en tranches. On y met du beurre. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Ça vient de la boulangerie et on y met du beurre. Trouve le pain."
+          ],
+          "3": [
+            "Au petit-déjeuner, on prend une tranche, on y met de la confiture, et on croque doucement. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "cheese",
+      "emoji": "🧀",
+      "cat": "food",
+      "pos": "noun",
+      "en": {
+        "phrase": "cheese",
+        "praise": "Cheese! Well done!",
+        "prompts": [
+          "Cheese. Find the cheese.",
+          "It is yellow and creamy, and mice love it. Find the cheese.",
+          "This food is made from milk, and it can be soft or hard, mild or strong. You can put it on bread, melt it on pasta, or eat a small piece all by itself. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is made from milk and melts on pasta. Find the cheese."
+          ],
+          "3": [
+            "You can grate this food on your pasta, put it in a sandwich, or taste a little piece with your fingers at snack time. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "du fromage",
+        "praise": "Du fromage ! Bravo !",
+        "prompts": [
+          "Du fromage. Trouve le fromage.",
+          "C'est jaune et crémeux, et les souris l'adorent. Trouve le fromage.",
+          "Cet aliment est fait avec du lait, tendre ou dur, doux ou fort. On le met sur des pâtes. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est fait avec du lait et ça fond sur les pâtes. Trouve le fromage."
+          ],
+          "3": [
+            "On peut le râper sur ses pâtes, ou en goûter un petit morceau avec les doigts. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "pig",
+      "emoji": "🐷",
+      "cat": "animal",
+      "pos": "noun",
+      "en": {
+        "phrase": "a pig",
+        "praise": "A pig! Well done!",
+        "prompts": [
+          "A pig. Find the pig.",
+          "It is pink and round, and it says oink oink. Find the pig.",
+          "This farm animal is pink and round, with a curly tail and a flat nose. It loves to roll in the mud, and it says oink oink when it is happy to see you. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is pink, round, and says oink oink. Find the pig."
+          ],
+          "3": [
+            "On the farm this animal rolls in the mud all day, wiggles its curly tail, and says oink oink when it hears you coming. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un cochon",
+        "praise": "Un cochon ! Bravo !",
+        "prompts": [
+          "Un cochon. Trouve le cochon.",
+          "Il est rose et rond, et il fait groin groin. Trouve le cochon.",
+          "Cet animal de la ferme est rose et rond, avec une queue en tire-bouchon et un groin plat. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il est rose, rond, et il fait groin groin. Trouve le cochon."
+          ],
+          "3": [
+            "À la ferme, cet animal se roule dans la boue, remue sa queue, et fait groin groin. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "frog",
+      "emoji": "🐸",
+      "cat": "animal",
+      "pos": "noun",
+      "en": {
+        "phrase": "a frog",
+        "praise": "A frog! Well done!",
+        "prompts": [
+          "A frog. Find the frog.",
+          "It is green and it jumps very high. Find the frog.",
+          "This little animal is green, it lives near the water, and it can jump very high. It says croak croak at night, and it catches tiny flies with its long tongue. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is green, lives near water, and jumps high. Find the frog."
+          ],
+          "3": [
+            "Near the pond this little animal hops from leaf to leaf, says croak croak, and snaps up tiny flies with its long, sticky tongue. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "une grenouille",
+        "praise": "Une grenouille ! Bravo !",
+        "prompts": [
+          "Une grenouille. Trouve la grenouille.",
+          "Elle est verte et elle saute très haut. Trouve la grenouille.",
+          "Ce petit animal vert vit près de l'eau et saute très haut. Il fait coa coa la nuit. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Elle est verte, elle vit près de l'eau, et elle saute haut. Trouve la grenouille."
+          ],
+          "3": [
+            "Près de la mare, ce petit animal saute de feuille en feuille, et il attrape les mouches avec sa langue. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "butterfly",
+      "emoji": "🦋",
+      "cat": "animal",
+      "pos": "noun",
+      "en": {
+        "phrase": "a butterfly",
+        "praise": "A butterfly! Well done!",
+        "prompts": [
+          "A butterfly. Find the butterfly.",
+          "It has pretty wings and flies from flower to flower. Find the butterfly.",
+          "This little insect has big, colourful wings, and it flies gently from flower to flower in the garden. It was once a caterpillar, and now it floats in the sunshine all day long. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It has colourful wings and flies from flower to flower. Find the butterfly."
+          ],
+          "3": [
+            "In the garden this little insect flutters its pretty wings, lands on a flower, tastes its nectar, and flies off again into the sunshine. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un papillon",
+        "praise": "Un papillon ! Bravo !",
+        "prompts": [
+          "Un papillon. Trouve le papillon.",
+          "Il a de jolies ailes et il vole de fleur en fleur. Trouve le papillon.",
+          "Ce petit insecte a de grandes ailes colorées, et il vole de fleur en fleur dans le jardin. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il a des ailes colorées et il vole de fleur en fleur. Trouve le papillon."
+          ],
+          "3": [
+            "Dans le jardin, ce petit insecte bat ses jolies ailes, se pose sur une fleur, puis repart dans le soleil. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "bird"
+      ]
+    },
+    {
+      "id": "hat",
+      "emoji": "🎩",
+      "cat": "clothes",
+      "pos": "noun",
+      "en": {
+        "phrase": "a hat",
+        "praise": "A hat! Well done!",
+        "prompts": [
+          "A hat. Find the hat.",
+          "We wear it on our head when it is sunny. Find the hat.",
+          "You put this on your head before you go outside, and it keeps the sun out of your eyes. It can be round, tall, or wide, and it comes in many bright colours for summer days. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "We wear it on our head in the sun. Find the hat."
+          ],
+          "3": [
+            "Before you go out, you put this on your head to shade your eyes, and you can choose a round one or a wide one. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un chapeau",
+        "praise": "Un chapeau ! Bravo !",
+        "prompts": [
+          "Un chapeau. Trouve le chapeau.",
+          "On le porte sur la tête quand il y a du soleil. Trouve le chapeau.",
+          "On le met sur la tête avant de sortir, et il protège les yeux du soleil. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On le porte sur la tête quand il y a du soleil. Trouve le chapeau."
+          ],
+          "3": [
+            "Avant de sortir au soleil, on le met sur la tête pour se protéger les yeux. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "rice",
+      "emoji": "🍚",
+      "cat": "food",
+      "pos": "noun",
+      "en": {
+        "phrase": "rice",
+        "praise": "Rice! Well done!",
+        "prompts": [
+          "Rice. Find the rice.",
+          "It is white and small, and we eat it with a spoon. Find the rice.",
+          "These tiny white grains grow in wet fields, and we cook them in a pot until they are soft. You can eat them with vegetables, with meat, or with a little soy sauce on top. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "These tiny white grains grow in wet fields. Find the rice."
+          ],
+          "3": [
+            "In a bowl you will find tiny white grains, soft and warm, that go very well with vegetables and a little sauce. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "du riz",
+        "praise": "Du riz ! Bravo !",
+        "prompts": [
+          "Du riz. Trouve le riz.",
+          "C'est blanc et petit, et on le mange avec une cuillère. Trouve le riz.",
+          "Ces petits grains blancs poussent dans des champs pleins d'eau, et on les fait cuire jusqu'à ce qu'ils soient tendres. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Ces petits grains blancs poussent dans des champs pleins d'eau. Trouve le riz."
+          ],
+          "3": [
+            "Dans un bol, on trouve des petits grains blancs, tendres et chauds, qui vont très bien avec des légumes. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "horse",
+      "emoji": "🐴",
+      "cat": "animal",
+      "pos": "noun",
+      "en": {
+        "phrase": "a horse",
+        "praise": "A horse! Well done!",
+        "prompts": [
+          "A horse. Find the horse.",
+          "It is big and strong, and it says neigh. Find the horse.",
+          "This farm animal is tall and strong, with four legs, a long mane, and a tail that swishes. People can ride on its back, and it runs very fast across the field. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is tall, strong, and says neigh. Find the horse."
+          ],
+          "3": [
+            "On the farm this animal stands tall on four legs, shakes its long mane, and gallops fast across the field when you call it. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un cheval",
+        "praise": "Un cheval ! Bravo !",
+        "prompts": [
+          "Un cheval. Trouve le cheval.",
+          "Il est grand et fort, et il fait hiiii. Trouve le cheval.",
+          "Cet animal de la ferme est grand et fort, avec quatre jambes, une longue crinière et une queue qui bouge. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il est grand, fort, et il fait hiiii. Trouve le cheval."
+          ],
+          "3": [
+            "À la ferme, cet animal se tient sur quatre jambes, secoue sa longue crinière, et galope vite dans le champ. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "donkey"
+      ]
+    },
+    {
+      "id": "mouth",
+      "emoji": "👄",
+      "cat": "body",
+      "pos": "noun",
+      "en": {
+        "phrase": "a mouth",
+        "praise": "A mouth! Well done!",
+        "prompts": [
+          "A mouth. Find the mouth.",
+          "We use it to eat, drink, and talk. Find the mouth.",
+          "This is the part of your face where you put your food, and where your teeth and tongue live. You can smile with it, talk with it, and blow a kiss with it too. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "We put food in it, and we talk with it. Find the mouth."
+          ],
+          "3": [
+            "On your face, this is where your teeth and tongue are, where you taste your food, and where your smile appears. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "la bouche",
+        "praise": "La bouche ! Bravo !",
+        "prompts": [
+          "La bouche. Trouve la bouche.",
+          "On s'en sert pour manger, boire et parler. Trouve la bouche.",
+          "C'est la partie du visage où on met la nourriture, et où vivent les dents et la langue. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On y met la nourriture, et on parle avec. Trouve la bouche."
+          ],
+          "3": [
+            "Sur le visage, c'est là que sont les dents et la langue, là où on goûte la nourriture. Trouve la bonne image."
+          ]
+        }
+      },
+      "foils": [
+        "nose"
+      ]
+    },
+    {
+      "id": "pants",
+      "emoji": "👖",
+      "cat": "clothes",
+      "pos": "noun",
+      "en": {
+        "phrase": "pants",
+        "praise": "Pants! Well done!",
+        "prompts": [
+          "Pants. Find the pants.",
+          "We wear them on our legs, with two legs. Find the pants.",
+          "You pull these on in the morning, one leg at a time, and they cover your legs all the way down. They have pockets for your hands, and a waistband that keeps them up. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "We wear them on our legs in the morning. Find the pants."
+          ],
+          "3": [
+            "These have two legs, pockets, and a waistband, and you step into them one foot at a time before you put on your shoes. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un pantalon",
+        "praise": "Un pantalon ! Bravo !",
+        "prompts": [
+          "Un pantalon. Trouve le pantalon.",
+          "On le porte sur les jambes, avec deux jambes. Trouve le pantalon.",
+          "On l'enfile le matin, une jambe après l'autre, et il couvre les jambes jusqu'en bas. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On le porte sur les jambes le matin. Trouve le pantalon."
+          ],
+          "3": [
+            "Il a deux jambes, des poches et une ceinture, et on y entre un pied après l'autre. Trouve la bonne image."
+          ]
+        }
+      }
     }
   ],
   "actions": [

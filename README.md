@@ -30,7 +30,7 @@
 
 ## 游戏里有什么
 
-- **101 个词，按词性分四类**：名词 79、动词 11、形容词 5、位置词 6。
+- **131 个词，按词性分四类**：名词 89、动词 22、形容词 14、位置词 6。
   - 名词覆盖食物、动物、交通、自然、家居、身体、衣物、形状、学校；动词是 `partager`、`bouger`、`tomber`、`s’habiller`、`préparer`、`pousser`、`attraper`、`souffler`、`enlever`、`mettre`、`sourire`；形容词是 `sale`、`propre`、`drôle`、`mauvais`、`dur`；位置词是 `sur`、`dans`、`sous`、`devant`、`derrière`、`à côté de`。
   - **10 月学校词表抽查 37 词**已经全部做进 `2026-10` 词单：partager、dents、langue、bouger、tomber、sale、propre、jupe、robe、écharpe、un slip、s’habiller、pastèque、yaourt、noix de cajou、goûter、préparer、pousser、attraper、chèvre、singe、âne、souffler、enlever、mettre、sourire、drôle、ciel、mauvais、mer、ceinture、triangle、rectangle、travail、dur、papiers、sous。其中 `un singe` 复用已有的 monkey，不重复做卡。
   - 抽象词不硬套 emoji：partager、bouger、tomber、s’habiller、préparer、pousser、attraper、souffler、enlever / mettre、âne、ciel、yaourt、noix de cajou、jupe / robe、ceinture、goûter、papiers 等 19 个词用本地图片卡（来源见下方「图片卡来源」），比自绘 SVG 更容易一眼认出。
@@ -102,7 +102,7 @@
 | 3 选 1 | 2–3 岁工作记忆容量有限，3 个选项既有挑战又不至于过载 |
 | 只给图 + 声音 | 前识字期，文字不是有效通道；家长提示可以关掉 |
 | 英法独立出题 | 一轮不重复，扩大词汇接触面；两个语言版本分别记录，跨轮复习 |
-| 词性分类 + 本轮词类 | 名词、动词、形容词、位置词的输入方式不同；家长可以集中补某一类，不必在 101 个词里随机碰 |
+| 词性分类 + 本轮词类 | 名词、动词、形容词、位置词的输入方式不同；家长可以集中补某一类，不必在 131 个词里随机碰 |
 | 月度检查只给一次机会 | 检查的是「听到词能否认出」，不是「猜几次能猜对」；结果才能反映真实掌握 |
 | 检查报告按词性统计 | 家长能看出是名词量不够，还是动词/位置词没跟上，下一次复习更有针对性 |
 | 法语带冠词 | 性别是名词的一部分，输入时一次给对 |
@@ -144,10 +144,10 @@ iPad 上玩：
 ```
 index.html          页面骨架（只保留 DOM）
 styles.css          全部样式
-word-data.js        101 个词、词单、动作的中英法数据
+word-data.js        131 个词、词单、动作的中英法数据
 app.js              游戏逻辑、家长设置、统计
 flashcards/         19 张本地图片卡 + 来源说明
-audio/              1232 段 en/fr 音频 + manifest
+audio/              1592 段 en/fr 音频 + manifest
 icons/              PWA 图标
 sw.js               Service Worker
 tools/              校验、音频生成、图片下载
@@ -170,7 +170,7 @@ tools/              校验、音频生成、图片下载
 ### 离线
 
 - 首次在线打开后，界面本身会被 Service Worker 缓存；之后断网也能打开。
-- 想让**音频**也离线：家长设置 → **离线使用** →「下载离线音频（约 35 MB）」。下载完成后，飞行模式也能完整玩。
+- 想让**音频**也离线：家长设置 → **离线使用** →「下载离线音频（约 45 MB）」。下载完成后，飞行模式也能完整玩。
 - 不下载全部音频也可以；某段音频第一次播放时，Service Worker 会缓存一份完整文件（媒体元素发 Range / 服务器回 206 时也会补抓完整版），之后离线可用。
 
 > **重要：** Service Worker / PWA 安装需要 **HTTPS 或 localhost**。  
@@ -178,12 +178,12 @@ tools/              校验、音频生成、图片下载
 
 ### 开发者注意
 
-改代码后如果发现还是旧界面，把 `sw.js` 里的 `VERSION` 加一（当前 `v11`）。
+改代码后如果发现还是旧界面，把 `sw.js` 里的 `VERSION` 加一（当前 `v12`）。
 
-- 普通发版只会清掉旧的 shell 缓存（`momo-shell-*`），音频缓存 `momo-audio-v2` 会保留；不会让家长重新下载 35 MB。
-- 只有改了音频内容（增删词、改 prompt、替换录音）时才需要同时加 `AUDIO_CACHE` 的版本号；旧音频缓存会在 activate 时清掉。这次英语 L3 录音变长，所以音频缓存从 v1 升到了 v2，升级后需要重新点一次「下载离线音频」才能离线。
+- 普通发版只会清掉旧的 shell 缓存（`momo-shell-*`），音频缓存 `momo-audio-v3` 会保留；不会让家长重新下载 45 MB。
+- 只有改了音频内容（增删词、改 prompt、替换录音）时才需要同时加 `AUDIO_CACHE` 的版本号；旧音频缓存会在 activate 时清掉。这次新增 30 个词，音频缓存从 v2 升到了 v3，升级后需要重新点一次「下载离线音频」才能离线。
 - 页面不再硬编码缓存名：`index.html` 通过 `postMessage` 向当前 Service Worker 查询音频缓存名，避免两个文件里的版本号对不上。
-- 从旧版（`momo-static-*`）升级时，Service Worker 会先把旧缓存里的音频迁移到 `momo-audio-v2`，再删旧缓存。
+- 从旧版（`momo-static-*`）升级时，Service Worker 会先把旧缓存里的音频迁移到 `momo-audio-v3`，再删旧缓存。
 
 ---
 
@@ -251,7 +251,7 @@ audio/fr/end.mp3     "C'est fini ! Bravo !"
 ffmpeg -i take.m4a -ac 1 -ar 24000 -b:a 48k audio/en/apple_prompt.mp3
 ```
 
-- 先只录 4–6 个词试试，不用一次录完 101 个。孩子常玩的那几个词最值得用真人声。
+- 先只录 4–6 个词试试，不用一次录完 131 个。孩子常玩的那几个词最值得用真人声。
 - 如果只替换 prompt，praise/retry 仍是 TTS，会有一点「混音」；介意的话把同一组词的 praise 也录了。
 
 ---
@@ -265,6 +265,8 @@ python3 tools/generate_audio.py
 ```
 
 脚本会自动读取这个 JSON，为每个词生成 `prompt`、`prompt2`（、`prompt3`）和 `praise` 音频，并生成动作和通用音频。依赖：`edge-tts`、`ffmpeg`。
+
+> 推到 `main` 后不用在本地跑这个脚本：`.github/workflows/generate-audio.yml` 会在 `word-data.js` 变化时自动补生成缺失的音频并提交回 `main`，再由校验和发布流程同步到 GitHub Pages。
 
 - **只加新词**：直接跑上面的命令，已有的爸妈录音不会被覆盖。
 - **改了已有词句**：先删掉对应的 mp3，或加 `--force`；但 `--force` 会覆盖整个 `audio/` 里的同名文件，包括你录的音，先备份。
@@ -335,7 +337,7 @@ python3 -m pip install edge-tts
 - 英语短句里用 `the` 或 `a/an`，不要只留一个孤零零的名词。
 - 干扰项会优先选「不同主题」的词；如果两个词长得太像（香蕉 vs 月亮、猫 vs 狗），可以在 `app.js` 的 `CONFUSE` 里加一条，避免它们互相当干扰项。
 - 新词先跑 `python3 tools/generate_audio.py` 生成音频；再跑 `python3 tools/validate.py` 检查词库、音频、`audio/manifest.json`、`packs` 和图标是否一致（CI 也会跑）。没有音频时会退回浏览器 TTS，但 iPad 上音色不如 edge-tts 稳定。
-- 一次不要加太多。现在 101 个词已经不少；新词以每轮 4 个的速度进入，真正稳定掌握 6–12 个之后再考虑扩主题。
+- 一次不要加太多。现在 131 个词已经不少；新词以每轮 4 个的速度进入，真正稳定掌握 6–12 个之后再考虑扩主题。
 
 ---
 

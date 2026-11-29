@@ -4,9 +4,9 @@
  *   - bump AUDIO_CACHE only when audio files change.
  * That way a normal deploy keeps the downloaded audio instead of wiping it.
  * Old `momo-static-*` caches (shell + audio together) are migrated on activate. */
-const VERSION = 'v11';
+const VERSION = 'v12';
 const SHELL_CACHE = 'momo-shell-' + VERSION;
-const AUDIO_CACHE = 'momo-audio-v2';
+const AUDIO_CACHE = 'momo-audio-v3';
 const LEGACY_PREFIX = 'momo-static-';
 const SCOPE = new URL('./', self.location).href;
 const AUDIO_PREFIX = new URL('audio/', SCOPE).pathname;
