@@ -2,7 +2,7 @@
 
 import { $, $$, toast } from './js/util.js';
 import { settings, progress, state, save, dueWords, promptFor, resetProgress } from './js/state.js';
-import { say, stopAudio, sfx, voiceStatus } from './js/audio.js';
+import { say, stopAudio, sfx, voiceStatus, prefetchFiles } from './js/audio.js';
 import { startSession, endSession, updateHome, showScreen, playPrompt, renderRound, updateCaption, choose } from './js/game.js';
 import { openSettings, closeSettings, openCheckIntro, renderSettings, renderCheckBlock, renderBank, setBankFilter, cacheAllAudio, exportProgress, importProgress } from './js/settings.js';
 import { ART, PACKS } from './js/data.js';
@@ -265,6 +265,10 @@ document.addEventListener('visibilitychange', function () {
 /* ---------------- boot ---------------- */
 
 updateHome();
+
+// Warm the intro clips while the home screen sits idle, so the first tap
+// plays instantly even before anything is cached.
+prefetchFiles(['en/intro.mp3', 'fr/intro.mp3', 'en/check.mp3', 'fr/check.mp3']);
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', function () {

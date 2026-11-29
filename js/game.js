@@ -3,7 +3,7 @@
 import { WORDS, BY_ID, POS, INTRO, RETRY, END, CHECK, CHECK_END, ACTIONS, ART, FLASHCARDS, phraseFor, artFor } from './data.js';
 import { $, $$, toast, todayKey, shuffle } from './util.js';
 import { settings, progress, save, levelFor, promptFor, getRec, seenCount, dueWords, state } from './state.js';
-import { say, stopAudio, sfx } from './audio.js';
+import { say, stopAudio, sfx, prefetchSession } from './audio.js';
 import { burstAt, confettiRain, happyMomo } from './effects.js';
 import { buildSession, buildCheck, record, noteConfusion } from './session.js';
 
@@ -183,6 +183,10 @@ export function startSession(kind, packId) {
     toast('到期复习 ' + s.queue.length + ' 个词，本轮 ' + s.queue.length + ' 次');
   }
   state.session = s;
+  // The whole round is known now: warm its audio in the background while
+  // the intro plays, so each question starts instantly instead of waiting
+  // for its clip to download.
+  prefetchSession(s.queue, kind);
   showScreen('game');
   renderRound(true);
   s.locked = true;

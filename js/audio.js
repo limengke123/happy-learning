@@ -1,6 +1,6 @@
 /* Momo Word Basket — audio playback, TTS fallback, sound effects. */
 
-import { settings, state } from './state.js';
+import { settings, state, promptFor } from './state.js';
 import { $ } from './util.js';
 
 /* ---------------- audio ---------------- */
@@ -104,6 +104,65 @@ export function stopAudio() {
 
 var bubble = $('#bubble');
 function setBubble(on) { if (bubble) bubble.classList.toggle('on', !!on); }
+
+/* ---------------- prefetch ---------------- */
+
+// Warm the service-worker audio cache in the background so the next
+// question plays instantly instead of waiting for its download. The
+// service worker caches every 200 response it serves, so a plain fetch()
+// here is enough to fill the cache; the <audio> element then reads from
+// cache. Fire-and-forget: a failed prefetch changes nothing, the normal
+// play path still downloads (and caches) on demand.
+var prefetched = {};
+var prefetchQueue = [];
+var prefetchRunning = 0;
+var PREFETCH_CONCURRENCY = 2;
+
+export function prefetchFiles(files) {
+  try {
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && conn.saveData) return;
+  } catch (e) {}
+  files.forEach(function (f) {
+    var url = f.indexOf('audio/') === 0 ? f : 'audio/' + f;
+    if (prefetched[url]) return;
+    prefetched[url] = true;
+    prefetchQueue.push(url);
+  });
+  pumpPrefetch();
+}
+
+function pumpPrefetch() {
+  while (prefetchRunning < PREFETCH_CONCURRENCY && prefetchQueue.length) {
+    var url = prefetchQueue.shift();
+    prefetchRunning++;
+    fetch(url).then(prefetchDone, prefetchDone);
+  }
+}
+
+function prefetchDone() {
+  prefetchRunning--;
+  pumpPrefetch();
+}
+
+// Prefetch everything one round will play, in play order: each question's
+// prompt clip, its praise clip, plus the shared retry/end clips for the
+// languages in the round.
+export function prefetchSession(queue, kind) {
+  if (!queue || !queue.length) return;
+  var files = [];
+  var langs = {};
+  queue.forEach(function (item) {
+    files.push(promptFor(item).file + '.mp3');
+    files.push(item.lang + '/' + item.id + '_praise.mp3');
+    langs[item.lang] = true;
+  });
+  Object.keys(langs).forEach(function (lang) {
+    files.push(lang + '/retry.mp3');
+    files.push(lang + (kind === 'check' ? '/check_end.mp3' : '/end.mp3'));
+  });
+  prefetchFiles(files);
+}
 
 /* ---------------- sound effects ---------------- */
 
