@@ -148,7 +148,7 @@ styles.css          全部样式
 word-data.js        131 个词、词单、动作的中英法数据
 app.js              游戏逻辑、家长设置、统计
 flashcards/         19 张本地图片卡 + 来源说明
-audio/              1592 段 en/fr 音频 + manifest
+audio/              1616 段 en/fr 音频 + manifest
 icons/              PWA 图标
 sw.js               Service Worker
 tools/              校验、音频生成、图片下载
