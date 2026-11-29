@@ -20,6 +20,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "word-data.js"
 APP = ROOT / "app.js"
+# Since the app.js split (2026-11-29) the ART/FLASHCARDS tables live in
+# js/data.js and INTEREST in js/session.js; app.js is only the thin entry.
+DATA_JS = ROOT / "js" / "data.js"
+SESSION_JS = ROOT / "js" / "session.js"
 AUDIO = ROOT / "audio"
 AUDIO_MANIFEST = AUDIO / "manifest.json"
 WEB_MANIFEST = ROOT / "manifest.webmanifest"
@@ -352,11 +356,11 @@ def check_audio(words: list, actions: list) -> None:
 
 
 def check_art_keys(text: str, word_ids: set[str]) -> set[str]:
-    match = re.search(r"var ART = \{(.*?)\n  \};", text, re.S)
+    match = re.search(r"var ART = \{(.*?)\n\};", text, re.S)
     if not match:
-        warn("could not find the ART block in app.js; skipping art check")
+        warn("could not find the ART block in js/data.js; skipping art check")
         return set()
-    art_ids = set(re.findall(r"^    ([a-z0-9_]+):\s*$", match.group(1), re.M))
+    art_ids = set(re.findall(r"^  ([a-z0-9_]+):\s*$", match.group(1), re.M))
     for art_id in sorted(art_ids - word_ids):
         error(f"ART has an entry for unknown word id {art_id!r}")
     print(f"  SVG art: {len(art_ids)} words")
@@ -364,11 +368,11 @@ def check_art_keys(text: str, word_ids: set[str]) -> set[str]:
 
 
 def check_flashcards(text: str, word_ids: set[str], art_ids: set[str]) -> None:
-    match = re.search(r"var FLASHCARDS = \{(.*?)\n  \};", text, re.S)
+    match = re.search(r"var FLASHCARDS = \{(.*?)\n\};", text, re.S)
     if not match:
-        error("app.js: cannot find the FLASHCARDS block")
+        error("js/data.js: cannot find the FLASHCARDS block")
         return
-    entries = re.findall(r"^    ([a-z0-9_]+):\s*'([^']+)'", match.group(1), re.M)
+    entries = re.findall(r"^  ([a-z0-9_]+):\s*'([^']+)'", match.group(1), re.M)
     seen: set[str] = set()
     for word_id, src in entries:
         if word_id not in word_ids:
@@ -432,7 +436,7 @@ def check_shell_assets() -> None:
 def check_interest_keys(text: str, word_ids: set[str]) -> None:
     match = re.search(r"var INTEREST = \{([^}]*)\};", text)
     if not match:
-        warn("could not find the INTEREST block in app.js; skipping check")
+        warn("could not find the INTEREST block in js/session.js; skipping check")
         return
     for word_id in re.findall(r"([a-z0-9_]+):\s*true", match.group(1)):
         if word_id not in word_ids:
@@ -456,6 +460,8 @@ def check_web_manifest() -> None:
 
 def main() -> int:
     app_text = APP.read_text(encoding="utf-8")
+    data_text = DATA_JS.read_text(encoding="utf-8") if DATA_JS.exists() else app_text
+    session_text = SESSION_JS.read_text(encoding="utf-8") if SESSION_JS.exists() else app_text
     data = load_word_data(DATA_FILE)
 
     words = data.get("words")
@@ -474,9 +480,9 @@ def main() -> int:
     check_actions(actions)
     check_packs(data.get("packs", []), word_ids)
     check_audio(words, actions)
-    art_ids = check_art_keys(app_text, word_ids)
-    check_flashcards(app_text, word_ids, art_ids)
-    check_interest_keys(app_text, word_ids)
+    art_ids = check_art_keys(data_text, word_ids)
+    check_flashcards(data_text, word_ids, art_ids)
+    check_interest_keys(session_text, word_ids)
     check_shell_assets()
     check_web_manifest()
 

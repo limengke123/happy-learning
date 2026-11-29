@@ -4,7 +4,7 @@
  *   - bump AUDIO_CACHE only when audio files change.
  * That way a normal deploy keeps the downloaded audio instead of wiping it.
  * Old `momo-static-*` caches (shell + audio together) are migrated on activate. */
-const VERSION = 'v12';
+const VERSION = 'v13';
 const SHELL_CACHE = 'momo-shell-' + VERSION;
 const AUDIO_CACHE = 'momo-audio-v3';
 const LEGACY_PREFIX = 'momo-static-';
@@ -16,6 +16,14 @@ const CORE = [
   SCOPE + 'styles.css',
   SCOPE + 'word-data.js',
   SCOPE + 'app.js',
+  SCOPE + 'js/data.js',
+  SCOPE + 'js/util.js',
+  SCOPE + 'js/state.js',
+  SCOPE + 'js/audio.js',
+  SCOPE + 'js/effects.js',
+  SCOPE + 'js/session.js',
+  SCOPE + 'js/game.js',
+  SCOPE + 'js/settings.js',
   SCOPE + 'manifest.webmanifest',
   SCOPE + 'icons/icon-192.png',
   SCOPE + 'icons/icon-512.png',
