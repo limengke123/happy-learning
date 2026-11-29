@@ -719,8 +719,8 @@
 
   /* Combo mode ("find the red ball"): colour adjectives get a big, strong
      coloured disc behind the picture — the disc IS the colour cue, so it is
-     wide (padding .3em), a deeper fill than the old pale wash, plus a
-     saturated ring, and the picture itself is a touch larger. The vh cap
+     wide (padding .3em), a clearly saturated fill (not a pale wash), plus a
+     deeper ring, and the picture itself is a touch larger. The vh cap
      keeps the disc inside the card on short landscape screens. Size
      adjectives scale the picture, so the two cards of one noun only differ
      in what the child heard. */
@@ -730,9 +730,15 @@
     border: 4px solid;
     font-size: clamp(54px, min(14vw, 18vh), 132px);
   }
-  .card .art.combo-red { background: #f8bda6; border-color: #e8825f; }
-  .card .art.combo-blue { background: #b7d5f5; border-color: #5f9fe6; }
-  .card .art.combo-yellow { background: #fbe27f; border-color: #e3bd2e; }
+  .card .art.combo-red { background: #ef7d5c; border-color: #d94e28; }
+  .card .art.combo-blue { background: #6ea8ec; border-color: #2f7fd0; }
+  .card .art.combo-yellow { background: #f6c945; border-color: #d9a400; }
+  /* The card's own pale halo (a different pastel per position, e.g. light
+     blue behind a red disc) used to ring the disc and wash the colour cue
+     out. On colour-combo cards the halo is turned off so the disc reads
+     as one clear colour on the white card. */
+  .card:has(.art.combo-red)::before, .card:has(.art.combo-blue)::before,
+  .card:has(.art.combo-yellow)::before { background: transparent; }
   /* 4–5 options: the cards shrink, so the colour discs shrink with them. */
   .cards[data-count="4"] .card .art.combo-red, .cards[data-count="4"] .card .art.combo-blue, .cards[data-count="4"] .card .art.combo-yellow {
     padding: .26em;
