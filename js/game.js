@@ -113,6 +113,8 @@ export function renderRound(silent) {
   badge.className = 'lang-badge ' + item.lang;
 
   var cards = $('#cards');
+  // The layout shrinks the cards when there are 4–5 of them (see styles.css).
+  cards.dataset.count = String(s.cardIds.length);
   if (s.kind === 'combo') {
     cards.innerHTML = s.cardIds.map(function (key, i) {
       return '<button class="card" data-id="' + key + '" style="--d:' + (i * 70) + 'ms" aria-label="图片选项 ' + (i + 1) + '">' +

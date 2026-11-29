@@ -149,6 +149,7 @@ function renderConfusions() {
 export function renderSettings() {
   $$('#settings-modes button').forEach(function (b) { b.classList.toggle('sel', b.dataset.mode === settings.mode); });
   $$('#settings-length button').forEach(function (b) { b.classList.toggle('sel', Number(b.dataset.len) === settings.length); });
+  $$('#settings-choices button').forEach(function (b) { b.classList.toggle('sel', Number(b.dataset.choices) === settings.choices); });
   $$('#settings-en-level button').forEach(function (b) { b.classList.toggle('sel', Number(b.dataset.enLevel) === settings.enLevel); });
   $$('#settings-fr-level button').forEach(function (b) { b.classList.toggle('sel', Number(b.dataset.frLevel) === settings.frLevel); });
   $$('#settings-speed button').forEach(function (b) { b.classList.toggle('sel', Number(b.dataset.speed) === settings.speed); });

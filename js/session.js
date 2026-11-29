@@ -2,7 +2,7 @@
 
 import { WORDS, BY_ID, PACK_BY_ID, PACKS, LANGS, CONFUSE, INTERVALS, COMBOS, COMBO_NOUNS, packWordList } from './data.js';
 import { shuffle, todayKey } from './util.js';
-import { settings, progress, save, levelFor, pickVariant, getRec, activeWords } from './state.js';
+import { settings, progress, save, levelFor, foilCount, pickVariant, getRec, activeWords } from './state.js';
 
 /* ---------------- session building ---------------- */
 
@@ -173,7 +173,7 @@ export function buildSession(kind) {
   var queue = picked.map(function (c, i) {
     var lang = assignments[i];
     var level = levelFor(lang);
-    return { id: c.id, lang: lang, foils: pickFoils(c.id, 2), variant: pickVariant(c.id, lang, level) };
+    return { id: c.id, lang: lang, foils: pickFoils(c.id, foilCount()), variant: pickVariant(c.id, lang, level) };
   });
 
   var breakAt = Math.floor(queue.length / 2);
@@ -195,15 +195,39 @@ export function buildSession(kind) {
 
 /* ---------------- combo mode (adjective + noun) ---------------- */
 
-// One foil keeps the noun and swaps the adjective within its group
-// (red/blue/yellow, or big/small); the other keeps the adjective and swaps
-// the noun. Both foils are only pictures — their audio is never played.
-function comboFoils(c) {
+// Foils are only pictures — their audio is never played. They are drawn in
+// order of how much they teach, so any foil count still shows the sharpest
+// contrasts first:
+//   1. same noun, another adjective in its group (red ball vs blue ball);
+//   2. same adjective, another noun (red ball vs red apple);
+//   3. another adjective and another noun, only needed for 5 options.
+// With 3 options this is exactly the old pair; with 4, a colour combo also
+// gets its third colour, and a size combo gets a second same-size noun.
+function comboFoils(c, n) {
+  n = Math.max(1, Number(n) || 2);
   var group = (c.adj === 'red' || c.adj === 'blue' || c.adj === 'yellow')
     ? ['red', 'blue', 'yellow'] : ['big', 'small'];
-  var otherAdj = shuffle(group.filter(function (a) { return a !== c.adj; }))[0];
-  var otherNoun = shuffle(COMBO_NOUNS.filter(function (n) { return n !== c.noun; }))[0];
-  return [otherAdj + ':' + c.noun, c.adj + ':' + otherNoun];
+  var target = c.adj + ':' + c.noun;
+  var picked = [];
+  function add(key) {
+    if (picked.length < n && key !== target && picked.indexOf(key) < 0) picked.push(key);
+  }
+  shuffle(group.filter(function (a) { return a !== c.adj; })).forEach(function (a) {
+    add(a + ':' + c.noun);
+  });
+  shuffle(COMBO_NOUNS.filter(function (noun) { return noun !== c.noun; })).forEach(function (noun) {
+    add(c.adj + ':' + noun);
+  });
+  var allAdjs = ['red', 'blue', 'yellow', 'big', 'small'];
+  var others = [];
+  allAdjs.forEach(function (a) {
+    if (a === c.adj) return;
+    COMBO_NOUNS.forEach(function (noun) {
+      if (noun !== c.noun) others.push(a + ':' + noun);
+    });
+  });
+  shuffle(others).forEach(add);
+  return picked;
 }
 
 export function buildComboSession() {
@@ -222,7 +246,7 @@ export function buildComboSession() {
       adj: c.adj,
       noun: c.noun,
       lang: langs[i],
-      foils: comboFoils(c)
+      foils: comboFoils(c, foilCount())
     };
   });
 
@@ -247,7 +271,7 @@ export function buildCheck(packId) {
   var lang = pack.lang === 'en' ? 'en' : 'fr';
   var level = Math.max(1, Math.min(3, Number(pack.level) || 1));
   var queue = shuffle(ids.slice()).map(function (id) {
-    return { id: id, lang: lang, level: level, foils: pickFoils(id, 2) };
+    return { id: id, lang: lang, level: level, foils: pickFoils(id, foilCount()) };
   });
   progress.sessions = no;
   save();

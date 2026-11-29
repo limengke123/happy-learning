@@ -92,9 +92,14 @@ function normalize(p) {
 }
 
 var saved = load();
-export var settings = Object.assign({ mode: 'both', length: 8, showHint: true, enLevel: 2, frLevel: 3, speed: 1, pos: 'all', pack: '' }, saved.settings || {});
+export var settings = Object.assign({ mode: 'both', length: 8, choices: 4, showHint: true, enLevel: 2, frLevel: 3, speed: 1, pos: 'all', pack: '' }, saved.settings || {});
 if (['en', 'fr', 'both'].indexOf(settings.mode) < 0) settings.mode = 'both';
 if ([6, 8, 10].indexOf(Number(settings.length)) < 0) settings.length = 8;
+// How many picture cards each question shows (3–5, default 4). Older saves
+// have no choices field and get the new default; anything outside 3–5
+// (e.g. a hand-edited save) falls back to 4 instead of breaking the round.
+if ([3, 4, 5].indexOf(Number(settings.choices)) < 0) settings.choices = 4;
+settings.choices = Number(settings.choices);
 settings.length = Number(settings.length);
 settings.showHint = settings.showHint !== false;
 settings.enLevel = [1, 2, 3].indexOf(Number(settings.enLevel)) >= 0 ? Number(settings.enLevel) : 2;
@@ -118,6 +123,13 @@ if (migratedFr3) save();
 
 export function levelFor(lang) {
   return lang === 'en' ? settings.enLevel : settings.frLevel;
+}
+
+// Number of wrong cards per question: choices minus the answer itself.
+// Word, check and combo sessions all go through here, so the setting
+// applies everywhere a round is built.
+export function foilCount() {
+  return settings.choices - 1;
 }
 
 export function promptFor(item) {

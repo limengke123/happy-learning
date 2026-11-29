@@ -400,6 +400,15 @@
   }
   .card:nth-child(2)::before { background: #e2f4eb; }
   .card:nth-child(3)::before { background: #e3f0fb; }
+  .card:nth-child(4)::before { background: #fbe9d9; }
+  .card:nth-child(5)::before { background: #efe6fb; }
+  /* 4–5 options: shrink the cards so the whole row still fits, and scale
+     the oversized combo pictures down with them. */
+  .cards[data-count="4"] .card { width: min(22vw, 27vh, 300px); }
+  .cards[data-count="5"] .card { width: min(18vw, 24vh, 250px); }
+  .cards[data-count="4"] .card .art.combo-big { font-size: clamp(64px, 16vw, 150px); }
+  .cards[data-count="5"] .card .art.combo-big { font-size: clamp(52px, 13vw, 120px); }
+  .cards[data-count="5"] .card .art.combo-small { font-size: clamp(28px, 7vw, 64px); }
   .card .art {
     position: relative;
     z-index: 1;

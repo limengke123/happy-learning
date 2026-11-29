@@ -148,6 +148,14 @@ $('#settings-length').addEventListener('click', function (e) {
   settings.length = Number(b.dataset.len);
   save(); renderSettings(); sfx('tap');
 });
+$('#settings-choices').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-choices]');
+  if (!b) return;
+  var n = Number(b.dataset.choices);
+  if ([3, 4, 5].indexOf(n) < 0) return;
+  settings.choices = n;
+  save(); renderSettings(); sfx('tap');
+});
 $('#settings-en-level').addEventListener('click', function (e) {
   var b = e.target.closest('[data-en-level]');
   if (!b) return;
@@ -251,7 +259,7 @@ document.addEventListener('keydown', function (e) {
     if (state.screen === 'game') { stopAudio(); $('#pause').classList.add('open'); return; }
   }
   if (state.screen !== 'game' || !state.session) return;
-  if (e.key === '1' || e.key === '2' || e.key === '3') {
+  if (e.key >= '1' && e.key <= '5') {
     var card = $('#cards').children[Number(e.key) - 1];
     if (card) card.click();
   } else if (e.key === ' ') {
