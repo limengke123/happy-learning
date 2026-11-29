@@ -1,11 +1,11 @@
 /* Momo Word Basket — game screens, round flow, answering, TPR break. */
 
-import { WORDS, BY_ID, POS, INTRO, RETRY, END, CHECK, CHECK_END, ACTIONS, ART, FLASHCARDS, phraseFor, artFor } from './data.js';
+import { WORDS, BY_ID, POS, INTRO, RETRY, END, CHECK, CHECK_END, ACTIONS, ART, FLASHCARDS, COMBO_BY_ID, phraseFor, artFor, comboPromptFor, comboCaption, comboArtFor } from './data.js';
 import { $, $$, toast, todayKey, shuffle } from './util.js';
 import { settings, progress, save, levelFor, promptFor, getRec, seenCount, dueWords, state } from './state.js';
 import { say, stopAudio, sfx, prefetchSession } from './audio.js';
 import { burstAt, confettiRain, happyMomo } from './effects.js';
-import { buildSession, buildCheck, record, noteConfusion } from './session.js';
+import { buildSession, buildCheck, buildComboSession, record, noteConfusion } from './session.js';
 
 var EN_LEVELS = { 1: '单词句', 2: '两句话', 3: '听描述猜' };
 var FR_LEVELS = { 1: '简短', 2: '形容句', 3: '听描述猜' };
@@ -54,7 +54,6 @@ function renderDots() {
 }
 
 export function updateCaption(item) {
-  var w = BY_ID[item.id];
   var cap = $('#caption');
   if (!cap) return;
   if (state.session && state.session.kind === 'check') {
@@ -63,6 +62,20 @@ export function updateCaption(item) {
     cap.classList.add('hide');
     return;
   }
+  if (item.combo) {
+    var c = COMBO_BY_ID[item.combo];
+    var enCap = comboCaption(c, 'en');
+    var frCap = comboCaption(c, 'fr');
+    if (settings.mode === 'both') {
+      cap.innerHTML = '<span class="' + (item.lang === 'en' ? 'on' : '') + '">' + enCap + '</span><i>·</i><span class="' + (item.lang === 'fr' ? 'on' : '') + '">' + frCap + '</span>';
+    } else {
+      cap.innerHTML = '<span class="on">' + (item.lang === 'en' ? enCap : frCap) + '</span>';
+    }
+    cap.title = c[item.lang];
+    cap.classList.toggle('hide', !settings.showHint);
+    return;
+  }
+  var w = BY_ID[item.id];
   if (settings.mode === 'both') {
     if (w.en.phrase === w.fr.phrase) {
       cap.innerHTML = '<span class="on">' + w.en.phrase + '</span>';
@@ -94,15 +107,24 @@ export function renderRound(silent) {
   var badge = $('#badge');
   badge.textContent = s.kind === 'check'
     ? (item.lang === 'en' ? 'EN' : 'FR') + ' · 检查'
-    : (item.lang === 'en' ? 'EN' : 'FR') + ' L' + (item.level || levelFor(item.lang));
+    : s.kind === 'combo'
+      ? (item.lang === 'en' ? 'EN' : 'FR') + ' · 组合'
+      : (item.lang === 'en' ? 'EN' : 'FR') + ' L' + (item.level || levelFor(item.lang));
   badge.className = 'lang-badge ' + item.lang;
 
   var cards = $('#cards');
-  cards.innerHTML = s.cardIds.map(function (id, i) {
-    var kind = FLASHCARDS[id] ? ' art-img' : (ART[id] ? ' art-svg' : '');
-    return '<button class="card" data-id="' + id + '" style="--d:' + (i * 70) + 'ms" aria-label="图片选项 ' + (i + 1) + '">' +
-      '<span class="art' + kind + '">' + artFor(id) + '</span></button>';
-  }).join('');
+  if (s.kind === 'combo') {
+    cards.innerHTML = s.cardIds.map(function (key, i) {
+      return '<button class="card" data-id="' + key + '" style="--d:' + (i * 70) + 'ms" aria-label="图片选项 ' + (i + 1) + '">' +
+        comboArtFor(key) + '</button>';
+    }).join('');
+  } else {
+    cards.innerHTML = s.cardIds.map(function (id, i) {
+      var kind = FLASHCARDS[id] ? ' art-img' : (ART[id] ? ' art-svg' : '');
+      return '<button class="card" data-id="' + id + '" style="--d:' + (i * 70) + 'ms" aria-label="图片选项 ' + (i + 1) + '">' +
+        '<span class="art' + kind + '">' + artFor(id) + '</span></button>';
+    }).join('');
+  }
 
   requestAnimationFrame(function () {
     $$('.card', cards).forEach(function (c) { c.classList.add('in'); });
@@ -140,7 +162,7 @@ export async function playPrompt() {
   var s = state.session;
   if (!s || !s.current || s.answered || s.locked || overlayOpen()) return;
   var item = s.current;
-  var prompt = promptFor(item);
+  var prompt = item.combo ? comboPromptFor(item) : promptFor(item);
   s.promptPlays++;
   clearTimeout(s.replayTimer);
   await say(prompt.file, prompt.text, item.lang);
@@ -169,7 +191,7 @@ export function startSession(kind, packId) {
   state.starting = true;
   stopAudio();
   closeAllOverlays();
-  var s = kind === 'check' ? buildCheck(packId) : buildSession(kind);
+  var s = kind === 'check' ? buildCheck(packId) : kind === 'combo' ? buildComboSession() : buildSession(kind);
   if (!s || !s.queue.length) {
     state.starting = false;
     var isReview = kind === 'review';
@@ -236,14 +258,30 @@ async function correct(el) {
   sfx('correct');
   burstAt(el, 12);
   happyMomo();
-  record(s, true);
+  if (s.kind === 'combo') {
+    // Combo progress only: first-try correct answers and per-combo counts.
+    // The word SRS is never touched here.
+    if (!s.penalized) progress.combo.correct++;
+    progress.combo.seen[s.current.combo] = (progress.combo.seen[s.current.combo] || 0) + 1;
+  } else {
+    record(s, true);
+  }
   if (s.kind === 'check') s.results.push({ id: s.current.id, ok: true });
   save();
   renderDots();
 
   var item = s.current;
-  var w = BY_ID[item.id];
-  await say(item.lang + '/' + item.id + '_praise', w[item.lang].praise, item.lang);
+  var praiseFile, praiseText;
+  if (item.combo) {
+    var nw = BY_ID[item.noun];
+    praiseFile = item.lang + '/' + item.noun + '_praise';
+    praiseText = nw[item.lang].praise;
+  } else {
+    var w = BY_ID[item.id];
+    praiseFile = item.lang + '/' + item.id + '_praise';
+    praiseText = w[item.lang].praise;
+  }
+  await say(praiseFile, praiseText, item.lang);
   if (state.session !== s) return;
   s.locked = false;
   setTimeout(function () { if (state.session === s) next(); }, 650);
@@ -258,13 +296,19 @@ function wrong(el) {
   el.classList.add('wrong');
   sfx('wrong');
   s.misses++;
-  noteConfusion(s.current.id, el.dataset.id);
-  if (!s.penalized) {
-    record(s, false);
+  if (s.kind === 'combo') {
+    // No SRS, no confusion log for combos — just mark the question as
+    // no longer first-try so progress.combo.correct stays honest.
+    s.penalized = true;
   } else {
-    var missedRec = getRec(s.current.id)[s.current.lang];
-    missedRec.tries++;
-    missedRec.misses++;
+    noteConfusion(s.current.id, el.dataset.id);
+    if (!s.penalized) {
+      record(s, false);
+    } else {
+      var missedRec = getRec(s.current.id)[s.current.lang];
+      missedRec.tries++;
+      missedRec.misses++;
+    }
   }
   save();
 
@@ -366,6 +410,8 @@ export function endSession() {
 
   if (isCheck) {
     $('#end-title').textContent = done === 0 ? '检查中断' : (aborted ? '检查中断' : (correctCount === total ? '全部答对！' : '检查完成'));
+  } else if (s.kind === 'combo') {
+    $('#end-title').textContent = s.completed === 0 ? '下次见！' : '组合完成！';
   } else if (s.kind === 'review') {
     $('#end-title').textContent = s.completed === 0 ? '下次见！' : (s.completed >= total ? '复习完成！' : '今天先到这里');
   } else {
@@ -409,14 +455,26 @@ export function endSession() {
     }
   } else {
     report.hidden = true;
-    var basket = [];
-    s.queue.slice(0, s.completed).forEach(function (q) {
-      if (basket.indexOf(q.id) < 0) basket.push(q.id);
-    });
-    $('#end-basket').innerHTML = basket.map(function (id) {
-      var pic = FLASHCARDS[id] ? '<img src="' + FLASHCARDS[id] + '" alt="">' : BY_ID[id].emoji;
-      return '<span title="' + BY_ID[id].en.phrase + ' / ' + BY_ID[id].fr.phrase + '">' + pic + '</span>';
-    }).join('');
+    if (s.kind === 'combo') {
+      var seenKeys = {};
+      var comboItems = [];
+      s.queue.slice(0, s.completed).forEach(function (q) {
+        if (!seenKeys[q.id]) { seenKeys[q.id] = true; comboItems.push(q); }
+      });
+      $('#end-basket').innerHTML = comboItems.map(function (q) {
+        var c = COMBO_BY_ID[q.combo];
+        return '<span title="' + comboCaption(c, 'en') + ' / ' + comboCaption(c, 'fr') + '">' + BY_ID[q.noun].emoji + '</span>';
+      }).join('');
+    } else {
+      var basket = [];
+      s.queue.slice(0, s.completed).forEach(function (q) {
+        if (basket.indexOf(q.id) < 0) basket.push(q.id);
+      });
+      $('#end-basket').innerHTML = basket.map(function (id) {
+        var pic = FLASHCARDS[id] ? '<img src="' + FLASHCARDS[id] + '" alt="">' : BY_ID[id].emoji;
+        return '<span title="' + BY_ID[id].en.phrase + ' / ' + BY_ID[id].fr.phrase + '">' + pic + '</span>';
+      }).join('');
+    }
   }
 
   $('#screen-end').classList.toggle('check', isCheck);
@@ -427,7 +485,7 @@ export function endSession() {
             ? '这次先到这里，已经答过的词都记在下面'
             : (correctCount === total ? '每个词都认出来了，太棒了！' : '没答对的词都留在下面，下次陪她再看一遍')))
     : (s.kind === 'review' ? '这次复习的词都收好啦' : 'Momo 把星星都收进小篮子里啦');
-  $('#btn-again-label').textContent = isCheck ? '再检查一次' : (s.kind === 'review' ? '再复习一次' : '再玩一次');
+  $('#btn-again-label').textContent = isCheck ? '再检查一次' : (s.kind === 'combo' ? '再来一组' : (s.kind === 'review' ? '再复习一次' : '再玩一次'));
   showScreen('end');
 
   if (isCheck) {

@@ -1,6 +1,6 @@
 /* Momo Word Basket — round building (pick words, foils, scheduling). */
 
-import { WORDS, BY_ID, PACK_BY_ID, PACKS, LANGS, CONFUSE, INTERVALS, packWordList } from './data.js';
+import { WORDS, BY_ID, PACK_BY_ID, PACKS, LANGS, CONFUSE, INTERVALS, COMBOS, COMBO_NOUNS, packWordList } from './data.js';
 import { shuffle, todayKey } from './util.js';
 import { settings, progress, save, levelFor, pickVariant, getRec, activeWords } from './state.js';
 
@@ -190,6 +190,51 @@ export function buildSession(kind) {
   s.queue = queue;
   s.breakAt = breakAt;
   s.demo = kind === 'play' && progress.sessions === 1 && progress.stats.trials === 0;
+  return s;
+}
+
+/* ---------------- combo mode (adjective + noun) ---------------- */
+
+// One foil keeps the noun and swaps the adjective within its group
+// (red/blue/yellow, or big/small); the other keeps the adjective and swaps
+// the noun. Both foils are only pictures — their audio is never played.
+function comboFoils(c) {
+  var group = (c.adj === 'red' || c.adj === 'blue' || c.adj === 'yellow')
+    ? ['red', 'blue', 'yellow'] : ['big', 'small'];
+  var otherAdj = shuffle(group.filter(function (a) { return a !== c.adj; }))[0];
+  var otherNoun = shuffle(COMBO_NOUNS.filter(function (n) { return n !== c.noun; }))[0];
+  return [otherAdj + ':' + c.noun, c.adj + ':' + otherNoun];
+}
+
+export function buildComboSession() {
+  var mode = settings.mode;
+  var picked = shuffle(COMBOS.slice()).slice(0, 6);
+  var langs;
+  if (mode === 'both') {
+    langs = shuffle(['en', 'en', 'en', 'fr', 'fr', 'fr']);
+  } else {
+    langs = picked.map(function () { return mode; });
+  }
+  var queue = picked.map(function (c, i) {
+    return {
+      id: c.adj + ':' + c.noun,
+      combo: c.id,
+      adj: c.adj,
+      noun: c.noun,
+      lang: langs[i],
+      foils: comboFoils(c)
+    };
+  });
+
+  // Combo rounds do not touch the word SRS: no sessions counter, no recent
+  // list, no due dates. Only the separate progress.combo counters move.
+  progress.combo.played++;
+  save();
+
+  var s = sessionBase(progress.sessions + 1);
+  s.kind = 'combo';
+  s.queue = queue;
+  s.breakAt = 0;
   return s;
 }
 

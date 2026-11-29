@@ -5350,6 +5350,20 @@ window.MOMO_DATA = {
       }
     }
   ],
+  "combos": [
+    { "id": "red_ball", "adj": "red", "noun": "ball", "en": "Find the red ball.", "fr": "Trouve le ballon rouge." },
+    { "id": "red_apple", "adj": "red", "noun": "apple", "en": "Find the red apple.", "fr": "Trouve la pomme rouge." },
+    { "id": "blue_car", "adj": "blue", "noun": "car", "en": "Find the blue car.", "fr": "Trouve la voiture bleue." },
+    { "id": "blue_flower", "adj": "blue", "noun": "flower", "en": "Find the blue flower.", "fr": "Trouve la fleur bleue." },
+    { "id": "yellow_sun", "adj": "yellow", "noun": "sun", "en": "Find the yellow sun.", "fr": "Trouve le soleil jaune." },
+    { "id": "yellow_star", "adj": "yellow", "noun": "star", "en": "Find the yellow star.", "fr": "Trouve l'étoile jaune." },
+    { "id": "big_elephant", "adj": "big", "noun": "elephant", "en": "Find the big elephant.", "fr": "Trouve le grand éléphant." },
+    { "id": "big_horse", "adj": "big", "noun": "horse", "en": "Find the big horse.", "fr": "Trouve le grand cheval." },
+    { "id": "small_frog", "adj": "small", "noun": "frog", "en": "Find the small frog.", "fr": "Trouve la petite grenouille." },
+    { "id": "small_butterfly", "adj": "small", "noun": "butterfly", "en": "Find the small butterfly.", "fr": "Trouve le petit papillon." },
+    { "id": "big_pig", "adj": "big", "noun": "pig", "en": "Find the big pig.", "fr": "Trouve le grand cochon." },
+    { "id": "small_turtle", "adj": "small", "noun": "turtle", "en": "Find the small turtle.", "fr": "Trouve la petite tortue." }
+  ],
   "actions": [
     {
       "id": "clap",

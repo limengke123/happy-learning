@@ -10,6 +10,11 @@ if (!DATA || !Array.isArray(DATA.words)) {
 export var WORDS = DATA.words;
 export var ACTIONS = DATA.actions;
 export var PACKS = DATA.packs || [];
+export var COMBOS = DATA.combos || [];
+export var COMBO_BY_ID = {};
+COMBOS.forEach(function (c) { COMBO_BY_ID[c.id] = c; });
+export var COMBO_NOUNS = [];
+COMBOS.forEach(function (c) { if (COMBO_NOUNS.indexOf(c.noun) < 0) COMBO_NOUNS.push(c.noun); });
 export var BY_ID = {};
 WORDS.forEach(function (w) { BY_ID[w.id] = w; });
 
@@ -230,4 +235,34 @@ export function artFor(id) {
     return '<img src="' + FLASHCARDS[id] + '" alt="" draggable="false" decoding="async">';
   }
   return ART[id] || BY_ID[id].emoji;
+}
+
+/* ---------------- combos (adjective + noun) ---------------- */
+
+// Short caption for the subtitle line, derived from the spoken sentence
+// ("Find the red ball." -> "red ball", "Trouve le ballon rouge." ->
+// "ballon rouge"). The sentences themselves stay untouched in word-data.js.
+export function comboCaption(combo, lang) {
+  var text = combo[lang] || '';
+  if (lang === 'en') return text.replace(/^Find the /, '').replace(/\.$/, '');
+  return text.replace(/^Trouve (le |la |l'|les )?/, '').replace(/\.$/, '');
+}
+
+export function comboPromptFor(item) {
+  var c = COMBO_BY_ID[item.combo];
+  return { file: item.lang + '/combo_' + item.combo, text: c[item.lang], level: 1 };
+}
+
+// One card is an (adjective, noun) pair, keyed "adj:noun". Colour
+// adjectives get a soft coloured disc behind the picture; size adjectives
+// scale the picture, so two "ball" cards only differ in what the child
+// heard: both words matter.
+export function comboArtFor(key) {
+  var parts = key.split(':');
+  var adj = parts[0], noun = parts[1];
+  var cls = '';
+  if (adj === 'red' || adj === 'blue' || adj === 'yellow') cls = ' combo-' + adj;
+  else if (adj === 'big') cls = ' combo-big';
+  else if (adj === 'small') cls = ' combo-small';
+  return '<span class="art' + cls + '">' + artFor(noun) + '</span>';
 }

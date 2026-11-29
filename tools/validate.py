@@ -268,6 +268,38 @@ def check_packs(packs: object, word_ids: set[str]) -> None:
                 error(f"packs[{pack_id}]: unknown word id {word_id!r}")
 
 
+def check_combos(combos: object, word_ids: set[str], words_by_id: dict) -> None:
+    if not isinstance(combos, list):
+        error("combos: must be a list")
+        return
+    seen: set[str] = set()
+    for combo in combos:
+        if not isinstance(combo, dict):
+            error(f"combos: entry is not an object: {combo!r}")
+            continue
+        combo_id = combo.get("id")
+        if not isinstance(combo_id, str) or not ID_RE.match(combo_id):
+            error(f"combos: invalid id {combo_id!r}")
+            continue
+        if combo_id in seen:
+            error(f"combos: duplicate id {combo_id!r}")
+        seen.add(combo_id)
+        adj = combo.get("adj")
+        noun = combo.get("noun")
+        if adj not in word_ids:
+            error(f"combos[{combo_id}]: unknown adj {adj!r}")
+        elif words_by_id[adj].get("pos") != "adj":
+            error(f"combos[{combo_id}]: adj {adj!r} is not an adjective")
+        if noun not in word_ids:
+            error(f"combos[{combo_id}]: unknown noun {noun!r}")
+        elif words_by_id[noun].get("pos") != "noun":
+            error(f"combos[{combo_id}]: noun {noun!r} is not a noun")
+        for lang in LANGS:
+            if not isinstance(combo.get(lang), str) or not combo[lang].strip():
+                error(f"combos[{combo_id}]: missing {lang} text")
+    print(f"  combos: {len(seen)}")
+
+
 def check_foils(words: list, word_ids: set[str]) -> None:
     for word in words:
         if not isinstance(word, dict) or "foils" not in word:
@@ -285,7 +317,7 @@ def check_foils(words: list, word_ids: set[str]) -> None:
                 error(f"{word_id}: a word cannot be its own foil")
 
 
-def expected_audio(words: list, actions: list) -> set[str]:
+def expected_audio(words: list, actions: list, combos: list | None = None) -> set[str]:
     paths: set[str] = set()
     for word in words:
         if not isinstance(word, dict) or not isinstance(word.get("id"), str):
@@ -312,14 +344,19 @@ def expected_audio(words: list, actions: list) -> set[str]:
             continue
         for lang in LANGS:
             paths.add(f"audio/{lang}/{action['id']}.mp3")
+    for combo in combos or []:
+        if not isinstance(combo, dict) or not isinstance(combo.get("id"), str):
+            continue
+        for lang in LANGS:
+            paths.add(f"audio/{lang}/combo_{combo['id']}.mp3")
     for lang in LANGS:
         for name in GENERIC_AUDIO:
             paths.add(f"audio/{lang}/{name}.mp3")
     return paths
 
 
-def check_audio(words: list, actions: list) -> None:
-    expected = expected_audio(words, actions)
+def check_audio(words: list, actions: list, combos: list | None = None) -> None:
+    expected = expected_audio(words, actions, combos)
     actual = {
         rel(path)
         for path in AUDIO.rglob("*.mp3")
@@ -479,7 +516,10 @@ def main() -> int:
     check_foils(words, word_ids)
     check_actions(actions)
     check_packs(data.get("packs", []), word_ids)
-    check_audio(words, actions)
+    words_by_id = {w["id"]: w for w in words if isinstance(w, dict) and isinstance(w.get("id"), str)}
+    combos = data.get("combos", [])
+    check_combos(combos, word_ids, words_by_id)
+    check_audio(words, actions, combos)
     art_ids = check_art_keys(data_text, word_ids)
     check_flashcards(data_text, word_ids, art_ids)
     check_interest_keys(session_text, word_ids)

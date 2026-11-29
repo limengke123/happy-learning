@@ -153,8 +153,13 @@ export function prefetchSession(queue, kind) {
   var files = [];
   var langs = {};
   queue.forEach(function (item) {
-    files.push(promptFor(item).file + '.mp3');
-    files.push(item.lang + '/' + item.id + '_praise.mp3');
+    if (item.combo) {
+      files.push(item.lang + '/combo_' + item.combo + '.mp3');
+      files.push(item.lang + '/' + item.noun + '_praise.mp3');
+    } else {
+      files.push(promptFor(item).file + '.mp3');
+      files.push(item.lang + '/' + item.id + '_praise.mp3');
+    }
     langs[item.lang] = true;
   });
   Object.keys(langs).forEach(function (lang) {

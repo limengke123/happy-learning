@@ -73,6 +73,8 @@ def build_jobs(data):
             jobs.append((lang, f"{word['id']}_praise", word[lang]["praise"], RATES[lang]))
         for action in data["actions"]:
             jobs.append((lang, action["id"], action[lang], RATES[lang]))
+        for combo in data.get("combos", []):
+            jobs.append((lang, f"combo_{combo['id']}", combo[lang], RATES[lang]))
         for name, phrases in GENERIC.items():
             jobs.append((lang, name, phrases[lang], RATES[lang]))
     return jobs

@@ -1,6 +1,6 @@
 /* Momo Word Basket — settings + spaced-repetition progress state. */
 
-import { WORDS, BY_ID, PACK_BY_ID, POS, PACKS, LANGS, KEY } from './data.js';
+import { WORDS, BY_ID, PACK_BY_ID, POS, PACKS, LANGS, KEY, COMBO_BY_ID } from './data.js';
 import { blank } from './util.js';
 
 function load() {
@@ -73,6 +73,21 @@ function normalize(p) {
     if (Number.isInteger(n) && n >= 0 && n <= 2) altPicks[key] = n;
   });
   p.altPicks = altPicks;
+
+  // Combo mode ("find the red ball") keeps its own counters, separate from
+  // the spaced-repetition progress above: played counts rounds started,
+  // correct counts first-try answers, seen counts correct answers per combo.
+  var comboRaw = p.combo && typeof p.combo === 'object' ? p.combo : {};
+  var comboSeen = {};
+  var rawComboSeen = comboRaw.seen && typeof comboRaw.seen === 'object' ? comboRaw.seen : {};
+  Object.keys(rawComboSeen).forEach(function (id) {
+    if (COMBO_BY_ID[id]) comboSeen[id] = Math.max(0, Number(rawComboSeen[id]) || 0);
+  });
+  p.combo = {
+    played: Math.max(0, Number(comboRaw.played) || 0),
+    correct: Math.max(0, Number(comboRaw.correct) || 0),
+    seen: comboSeen
+  };
   return p;
 }
 
