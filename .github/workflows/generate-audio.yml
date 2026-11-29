@@ -1,0 +1,61 @@
+name: Generate missing audio
+
+# When word-data.js changes, generate any missing audio clips with
+# edge-tts and commit them back to main. This is how new words get
+# their audio without anyone having to run tools/generate_audio.py
+# locally: push the word data, and the audio follows automatically.
+#
+# The commit that adds the audio only touches audio/*, so it does
+# not trigger this workflow again. It does trigger the validate +
+# sync workflow, which then publishes the new words to GitHub Pages.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - word-data.js
+      - tools/generate_audio.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-audio-main
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and edge-tts
+        run: |
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python3 -m pip install edge-tts
+
+      - name: Generate missing audio
+        run: python3 tools/generate_audio.py
+
+      - name: Validate word data and audio
+        run: python3 tools/validate.py
+
+      - name: Commit generated audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then
+            echo "No new audio to commit."
+          else
+            git commit -m "Generate audio for new words"
+            git push
+          fi
