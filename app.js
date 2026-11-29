@@ -276,6 +276,18 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
+  // A new service worker version installs in the background and takes over
+  // immediately (skipWaiting + clients.claim in sw.js), firing
+  // controllerchange. Reload once so the page runs the new shell instead of
+  // the old cached one — otherwise the first load after an update shows the
+  // new page with old code (e.g. a new button that does nothing). Only
+  // reload on the home screen, never in the middle of a game.
+  var sw = navigator.serviceWorker;
+  if (sw && typeof sw.addEventListener === 'function') {
+    sw.addEventListener('controllerchange', function () {
+      if (state.screen === 'home') location.reload();
+    });
+  }
 }
 
 var demo = new URLSearchParams(location.search).get('demo');
