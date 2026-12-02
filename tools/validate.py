@@ -300,6 +300,48 @@ def check_combos(combos: object, word_ids: set[str], words_by_id: dict) -> None:
     print(f"  combos: {len(seen)}")
 
 
+def check_treasures(treasures: object, word_ids: set[str], words_by_id: dict) -> None:
+    if not isinstance(treasures, list):
+        error("treasures: must be a list")
+        return
+    seen: set[str] = set()
+    for treasure in treasures:
+        if not isinstance(treasure, dict):
+            error(f"treasures: entry is not an object: {treasure!r}")
+            continue
+        treasure_id = treasure.get("id")
+        if not isinstance(treasure_id, str) or not ID_RE.match(treasure_id):
+            error(f"treasures: invalid id {treasure_id!r}")
+            continue
+        if treasure_id in seen:
+            error(f"treasures: duplicate id {treasure_id!r}")
+        seen.add(treasure_id)
+        noun = treasure.get("noun")
+        adj = treasure.get("adj")
+        pos = treasure.get("pos")
+        if noun not in word_ids:
+            error(f"treasures[{treasure_id}]: unknown noun {noun!r}")
+        elif words_by_id[noun].get("pos") != "noun":
+            error(f"treasures[{treasure_id}]: noun {noun!r} is not a noun")
+        if adj not in word_ids:
+            error(f"treasures[{treasure_id}]: unknown adj {adj!r}")
+        elif words_by_id[adj].get("pos") != "adj":
+            error(f"treasures[{treasure_id}]: adj {adj!r} is not an adjective")
+        if pos not in word_ids:
+            error(f"treasures[{treasure_id}]: unknown pos {pos!r}")
+        elif words_by_id[pos].get("pos") != "position":
+            error(f"treasures[{treasure_id}]: pos {pos!r} is not a position word")
+        for lang in LANGS:
+            block = treasure.get(lang)
+            if not isinstance(block, dict):
+                error(f"treasures[{treasure_id}]: missing {lang} block")
+                continue
+            for key in ("short", "long"):
+                if not isinstance(block.get(key), str) or not block[key].strip():
+                    error(f"treasures[{treasure_id}].{lang}: missing {key}")
+    print(f"  treasures: {len(seen)}")
+
+
 def check_foils(words: list, word_ids: set[str]) -> None:
     for word in words:
         if not isinstance(word, dict) or "foils" not in word:
@@ -317,7 +359,7 @@ def check_foils(words: list, word_ids: set[str]) -> None:
                 error(f"{word_id}: a word cannot be its own foil")
 
 
-def expected_audio(words: list, actions: list, combos: list | None = None) -> set[str]:
+def expected_audio(words: list, actions: list, combos: list | None = None, treasures: list | None = None) -> set[str]:
     paths: set[str] = set()
     for word in words:
         if not isinstance(word, dict) or not isinstance(word.get("id"), str):
@@ -349,14 +391,20 @@ def expected_audio(words: list, actions: list, combos: list | None = None) -> se
             continue
         for lang in LANGS:
             paths.add(f"audio/{lang}/combo_{combo['id']}.mp3")
+    for treasure in treasures or []:
+        if not isinstance(treasure, dict) or not isinstance(treasure.get("id"), str):
+            continue
+        for lang in LANGS:
+            paths.add(f"audio/{lang}/treasure_{treasure['id']}.mp3")
+            paths.add(f"audio/{lang}/treasure_{treasure['id']}2.mp3")
     for lang in LANGS:
         for name in GENERIC_AUDIO:
             paths.add(f"audio/{lang}/{name}.mp3")
     return paths
 
 
-def check_audio(words: list, actions: list, combos: list | None = None) -> None:
-    expected = expected_audio(words, actions, combos)
+def check_audio(words: list, actions: list, combos: list | None = None, treasures: list | None = None) -> None:
+    expected = expected_audio(words, actions, combos, treasures)
     actual = {
         rel(path)
         for path in AUDIO.rglob("*.mp3")
@@ -519,7 +567,9 @@ def main() -> int:
     words_by_id = {w["id"]: w for w in words if isinstance(w, dict) and isinstance(w.get("id"), str)}
     combos = data.get("combos", [])
     check_combos(combos, word_ids, words_by_id)
-    check_audio(words, actions, combos)
+    treasures = data.get("treasures", [])
+    check_treasures(treasures, word_ids, words_by_id)
+    check_audio(words, actions, combos, treasures)
     art_ids = check_art_keys(data_text, word_ids)
     check_flashcards(data_text, word_ids, art_ids)
     check_interest_keys(session_text, word_ids)

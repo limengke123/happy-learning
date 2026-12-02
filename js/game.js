@@ -1,11 +1,11 @@
 /* Momo Word Basket — game screens, round flow, answering, TPR break. */
 
-import { WORDS, BY_ID, POS, INTRO, RETRY, END, CHECK, CHECK_END, ACTIONS, ART, FLASHCARDS, COMBO_BY_ID, phraseFor, artFor, comboPromptFor, comboCaption, comboArtFor } from './data.js';
+import { WORDS, BY_ID, POS, INTRO, RETRY, END, CHECK, CHECK_END, ACTIONS, ART, FLASHCARDS, COMBO_BY_ID, TREASURE_BY_ID, phraseFor, artFor, comboPromptFor, comboCaption, comboArtFor, treasurePromptFor, treasureCaption, treasureArtFor } from './data.js';
 import { $, $$, toast, todayKey, shuffle } from './util.js';
 import { settings, progress, save, levelFor, promptFor, getRec, seenCount, dueWords, state } from './state.js';
 import { say, stopAudio, sfx, prefetchSession } from './audio.js';
 import { burstAt, confettiRain, happyMomo } from './effects.js';
-import { buildSession, buildCheck, buildComboSession, record, noteConfusion } from './session.js';
+import { buildSession, buildCheck, buildComboSession, buildTreasureSession, record, noteConfusion } from './session.js';
 
 var EN_LEVELS = { 1: '单词句', 2: '两句话', 3: '听描述猜' };
 var FR_LEVELS = { 1: '简短', 2: '形容句', 3: '听描述猜' };
@@ -62,6 +62,19 @@ export function updateCaption(item) {
     cap.classList.add('hide');
     return;
   }
+  if (item.treasure) {
+    var tr = TREASURE_BY_ID[item.treasure];
+    var trEnCap = treasureCaption(tr, 'en');
+    var trFrCap = treasureCaption(tr, 'fr');
+    if (settings.mode === 'both') {
+      cap.innerHTML = '<span class="' + (item.lang === 'en' ? 'on' : '') + '">' + trEnCap + '</span><i>·</i><span class="' + (item.lang === 'fr' ? 'on' : '') + '">' + trFrCap + '</span>';
+    } else {
+      cap.innerHTML = '<span class="on">' + (item.lang === 'en' ? trEnCap : trFrCap) + '</span>';
+    }
+    cap.title = tr[item.lang].long;
+    cap.classList.toggle('hide', !settings.showHint);
+    return;
+  }
   if (item.combo) {
     var c = COMBO_BY_ID[item.combo];
     var enCap = comboCaption(c, 'en');
@@ -109,13 +122,20 @@ export function renderRound(silent) {
     ? (item.lang === 'en' ? 'EN' : 'FR') + ' · 检查'
     : s.kind === 'combo'
       ? (item.lang === 'en' ? 'EN' : 'FR') + ' · 组合'
-      : (item.lang === 'en' ? 'EN' : 'FR') + ' L' + (item.level || levelFor(item.lang));
+      : s.kind === 'treasure'
+        ? '🏴‍☠️ 寻宝 · ' + (item.lang === 'en' ? 'EN' : 'FR')
+        : (item.lang === 'en' ? 'EN' : 'FR') + ' L' + (item.level || levelFor(item.lang));
   badge.className = 'lang-badge ' + item.lang;
 
   var cards = $('#cards');
   // The layout shrinks the cards when there are 4–5 of them (see styles.css).
   cards.dataset.count = String(s.cardIds.length);
-  if (s.kind === 'combo') {
+  if (s.kind === 'treasure') {
+    cards.innerHTML = s.cardIds.map(function (key, i) {
+      return '<button class="card" data-id="' + key + '" style="--d:' + (i * 70) + 'ms" aria-label="图片选项 ' + (i + 1) + '">' +
+        treasureArtFor(key, s.current.adj) + '</button>';
+    }).join('');
+  } else if (s.kind === 'combo') {
     cards.innerHTML = s.cardIds.map(function (key, i) {
       return '<button class="card" data-id="' + key + '" style="--d:' + (i * 70) + 'ms" aria-label="图片选项 ' + (i + 1) + '">' +
         comboArtFor(key) + '</button>';
@@ -164,7 +184,7 @@ export async function playPrompt() {
   var s = state.session;
   if (!s || !s.current || s.answered || s.locked || overlayOpen()) return;
   var item = s.current;
-  var prompt = item.combo ? comboPromptFor(item) : promptFor(item);
+  var prompt = item.treasure ? treasurePromptFor(item) : item.combo ? comboPromptFor(item) : promptFor(item);
   s.promptPlays++;
   clearTimeout(s.replayTimer);
   await say(prompt.file, prompt.text, item.lang);
@@ -193,7 +213,7 @@ export function startSession(kind, packId) {
   state.starting = true;
   stopAudio();
   closeAllOverlays();
-  var s = kind === 'check' ? buildCheck(packId) : kind === 'combo' ? buildComboSession() : buildSession(kind);
+  var s = kind === 'check' ? buildCheck(packId) : kind === 'combo' ? buildComboSession() : kind === 'treasure' ? buildTreasureSession() : buildSession(kind);
   if (!s || !s.queue.length) {
     state.starting = false;
     var isReview = kind === 'review';
@@ -260,7 +280,12 @@ async function correct(el) {
   sfx('correct');
   burstAt(el, 12);
   happyMomo();
-  if (s.kind === 'combo') {
+  if (s.kind === 'treasure') {
+    // Treasure progress only: first-try correct answers and per-mission
+    // counts. The word SRS is never touched here.
+    if (!s.penalized) progress.treasure.correct++;
+    progress.treasure.seen[s.current.treasure] = (progress.treasure.seen[s.current.treasure] || 0) + 1;
+  } else if (s.kind === 'combo') {
     // Combo progress only: first-try correct answers and per-combo counts.
     // The word SRS is never touched here.
     if (!s.penalized) progress.combo.correct++;
@@ -274,7 +299,7 @@ async function correct(el) {
 
   var item = s.current;
   var praiseFile, praiseText;
-  if (item.combo) {
+  if (item.combo || item.treasure) {
     var nw = BY_ID[item.noun];
     praiseFile = item.lang + '/' + item.noun + '_praise';
     praiseText = nw[item.lang].praise;
@@ -298,9 +323,9 @@ function wrong(el) {
   el.classList.add('wrong');
   sfx('wrong');
   s.misses++;
-  if (s.kind === 'combo') {
-    // No SRS, no confusion log for combos — just mark the question as
-    // no longer first-try so progress.combo.correct stays honest.
+  if (s.kind === 'combo' || s.kind === 'treasure') {
+    // No SRS, no confusion log for combos and treasure hunts — just mark
+    // the question as no longer first-try so the correct counters stay honest.
     s.penalized = true;
   } else {
     noteConfusion(s.current.id, el.dataset.id);
@@ -414,6 +439,8 @@ export function endSession() {
     $('#end-title').textContent = done === 0 ? '检查中断' : (aborted ? '检查中断' : (correctCount === total ? '全部答对！' : '检查完成'));
   } else if (s.kind === 'combo') {
     $('#end-title').textContent = s.completed === 0 ? '下次见！' : '组合完成！';
+  } else if (s.kind === 'treasure') {
+    $('#end-title').textContent = s.completed === 0 ? '下次见！' : '寻宝完成！';
   } else if (s.kind === 'review') {
     $('#end-title').textContent = s.completed === 0 ? '下次见！' : (s.completed >= total ? '复习完成！' : '今天先到这里');
   } else {
@@ -457,7 +484,17 @@ export function endSession() {
     }
   } else {
     report.hidden = true;
-    if (s.kind === 'combo') {
+    if (s.kind === 'treasure') {
+      var seenTreasureKeys = {};
+      var treasureItems = [];
+      s.queue.slice(0, s.completed).forEach(function (q) {
+        if (!seenTreasureKeys[q.id]) { seenTreasureKeys[q.id] = true; treasureItems.push(q); }
+      });
+      $('#end-basket').innerHTML = treasureItems.map(function (q) {
+        var t = TREASURE_BY_ID[q.treasure];
+        return '<span title="' + treasureCaption(t, 'en') + ' / ' + treasureCaption(t, 'fr') + '">' + BY_ID[q.noun].emoji + '</span>';
+      }).join('');
+    } else if (s.kind === 'combo') {
       var seenKeys = {};
       var comboItems = [];
       s.queue.slice(0, s.completed).forEach(function (q) {
@@ -479,6 +516,7 @@ export function endSession() {
     }
   }
 
+  var lastLang = s.queue.length ? s.queue[s.queue.length - 1].lang : 'en';
   $('#screen-end').classList.toggle('check', isCheck);
   $('#end-sub').textContent = isCheck
     ? (answered === 0
@@ -486,8 +524,10 @@ export function endSession() {
         : (aborted
             ? '这次先到这里，已经答过的词都记在下面'
             : (correctCount === total ? '每个词都认出来了，太棒了！' : '没答对的词都留在下面，下次陪她再看一遍')))
-    : (s.kind === 'review' ? '这次复习的词都收好啦' : 'Momo 把星星都收进小篮子里啦');
-  $('#btn-again-label').textContent = isCheck ? '再检查一次' : (s.kind === 'combo' ? '再来一组' : (s.kind === 'review' ? '再复习一次' : '再玩一次'));
+    : (s.kind === 'treasure'
+      ? (lastLang === 'fr' ? "Raconte-moi : qu'est-ce que tu as trouvé, et où c'était ?" : 'Tell me: what did you find, and where was it?')
+      : (s.kind === 'review' ? '这次复习的词都收好啦' : 'Momo 把星星都收进小篮子里啦'));
+  $('#btn-again-label').textContent = isCheck ? '再检查一次' : (s.kind === 'combo' ? '再来一组' : (s.kind === 'treasure' ? '再寻一次宝' : (s.kind === 'review' ? '再复习一次' : '再玩一次')));
   showScreen('end');
 
   if (isCheck) {
@@ -508,7 +548,6 @@ export function endSession() {
   if (s.completed > 0) {
     sfx('win');
     confettiRain(9);
-    var lastLang = s.queue[s.queue.length - 1].lang;
     setTimeout(function () {
       if (state.screen === 'end') say(lastLang + '/end', END[lastLang], lastLang);
     }, 600);

@@ -5,17 +5,19 @@ import { settings, progress, state, save, dueWords, promptFor, resetProgress } f
 import { say, stopAudio, sfx, voiceStatus, prefetchFiles } from './js/audio.js';
 import { startSession, endSession, updateHome, showScreen, playPrompt, renderRound, updateCaption, choose } from './js/game.js';
 import { openSettings, closeSettings, openCheckIntro, renderSettings, renderCheckBlock, renderBank, setBankFilter, cacheAllAudio, exportProgress, importProgress } from './js/settings.js';
-import { ART, PACKS, comboPromptFor } from './js/data.js';
+import { ART, PACKS, comboPromptFor, treasurePromptFor } from './js/data.js';
 
 /* ---------------- events ---------------- */
 
 $('#btn-start').addEventListener('click', function () { sfx('tap'); startSession('play'); });
 $('#btn-combo').addEventListener('click', function () { sfx('tap'); startSession('combo'); });
+$('#btn-treasure').addEventListener('click', function () { sfx('tap'); startSession('treasure'); });
 $('#btn-again').addEventListener('click', function () {
   sfx('tap');
   var last = state.last;
   if (last && last.kind === 'check') startSession('check', last.packId);
   else if (last && last.kind === 'combo') startSession('combo');
+  else if (last && last.kind === 'treasure') startSession('treasure');
   else startSession(last && last.kind === 'review' ? 'review' : 'play');
 });
 $('#btn-home').addEventListener('click', function () { stopAudio(); showScreen('home'); });
@@ -312,7 +314,7 @@ window.__momo = {
   current: function () {
     var s = state.session;
     if (!s || !s.current) return null;
-    var p = s.current.combo ? comboPromptFor(s.current) : promptFor(s.current);
+    var p = s.current.treasure ? treasurePromptFor(s.current) : s.current.combo ? comboPromptFor(s.current) : promptFor(s.current);
     return { id: s.current.id, lang: s.current.lang, cards: s.cardIds.slice(), index: s.index, completed: s.completed, total: s.queue.length, locked: s.locked, answered: s.answered, misses: s.misses, level: p.level, prompt: p.text, audio: p.file };
   },
   audio: function () { return voiceStatus(); },

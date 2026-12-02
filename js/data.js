@@ -1,5 +1,9 @@
 /* Momo Word Basket — word data index (reads window.MOMO_DATA).
-   Loaded first; has no imports. */
+   Imports levelFor from state.js only (used at call time inside
+   treasurePromptFor); state.js imports this module, so this is a cycle,
+   but both sides only call across it after both modules have evaluated. */
+
+import { levelFor } from './state.js';
 
 var DATA = window.MOMO_DATA;
 if (!DATA || !Array.isArray(DATA.words)) {
@@ -13,6 +17,9 @@ export var PACKS = DATA.packs || [];
 export var COMBOS = DATA.combos || [];
 export var COMBO_BY_ID = {};
 COMBOS.forEach(function (c) { COMBO_BY_ID[c.id] = c; });
+export var TREASURES = DATA.treasures || [];
+export var TREASURE_BY_ID = {};
+TREASURES.forEach(function (t) { TREASURE_BY_ID[t.id] = t; });
 export var COMBO_NOUNS = [];
 COMBOS.forEach(function (c) { if (COMBO_NOUNS.indexOf(c.noun) < 0) COMBO_NOUNS.push(c.noun); });
 export var BY_ID = {};
@@ -265,4 +272,60 @@ export function comboArtFor(key) {
   else if (adj === 'big') cls = ' combo-big';
   else if (adj === 'small') cls = ' combo-small';
   return '<span class="art' + cls + '">' + artFor(noun) + '</span>';
+}
+
+/* ---------------- treasure hunt (noun + adjective + position) ---------------- */
+
+// L1 hears the short clue, L2/L3 the long n+1 clue (English 10-13 words
+// with because/when, French 4-5 words with passé composé "J'ai caché...").
+// Audio files: audio/<lang>/treasure_<id>.mp3 (short) and
+// audio/<lang>/treasure_<id>2.mp3 (long).
+export function treasurePromptFor(item) {
+  var t = TREASURE_BY_ID[item.treasure];
+  var level = levelFor(item.lang);
+  var long = level > 1;
+  return {
+    file: item.lang + '/treasure_' + item.treasure + (long ? '2' : ''),
+    text: long ? t[item.lang].long : t[item.lang].short,
+    level: level
+  };
+}
+
+// Caption for the subtitle line, derived from the words' own phrases —
+// no second copy of the wording. French adjectives agree with the noun's
+// gender (read off its article: un/le = masculine, une/la = feminine) and
+// size adjectives go before the noun, colours after it.
+function phraseCore(phrase) {
+  return phrase.replace(/^(a|an|the|un|une|le|la|les|du|des)\s+/i, '').replace(/^l'/i, '');
+}
+var FR_ADJ = {
+  red: { m: 'rouge', f: 'rouge', before: false },
+  blue: { m: 'bleu', f: 'bleue', before: false },
+  yellow: { m: 'jaune', f: 'jaune', before: false },
+  big: { m: 'grand', f: 'grande', before: true },
+  small: { m: 'petit', f: 'petite', before: true }
+};
+export function treasureCaption(t, lang) {
+  var noun = BY_ID[t.noun], adj = BY_ID[t.adj];
+  if (lang === 'en') return adj.en.phrase + ' ' + phraseCore(noun.en.phrase);
+  var fem = /^(une|la)\b/i.test(noun.fr.phrase);
+  var core = phraseCore(noun.fr.phrase);
+  var form = FR_ADJ[t.adj] || { m: adj.fr.phrase, f: adj.fr.phrase, before: false };
+  var word = fem ? form.f : form.m;
+  return form.before ? word + ' ' + core : core + ' ' + word;
+}
+
+// One card is a little scene: the same treasure next to / on / in / under /
+// behind / in front of the same box, keyed "noun:position". The adjective
+// (same for every card of one question) is passed in so the treasure gets
+// the combo colour disc / size scaling; the cards differ ONLY in position.
+export function treasureArtFor(key, adj) {
+  var parts = key.split(':');
+  var noun = parts[0], pos = parts[1];
+  var cls = ' treasure-' + pos;
+  if (adj === 'red' || adj === 'blue' || adj === 'yellow') cls += ' combo-' + adj;
+  else if (adj === 'big') cls += ' combo-big';
+  else if (adj === 'small') cls += ' combo-small';
+  return '<span class="art treasure-scene"><span class="scene-box">📦</span>' +
+    '<span class="scene-treasure' + cls + '">' + BY_ID[noun].emoji + '</span></span>';
 }

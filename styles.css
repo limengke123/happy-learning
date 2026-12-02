@@ -751,6 +751,63 @@
   }
   .card .art.combo-big { font-size: clamp(80px, 20vw, 190px); }
   .card .art.combo-small { font-size: clamp(34px, 9vw, 82px); }
+
+  /* Treasure Hunt ("Winnie & Gabby 海边寻宝"): each card is one little
+     scene — the same treasure next to / on / in / under / behind / in front
+     of the same box, so the cards of one question differ ONLY in position.
+     The box sits in the middle; the treasure is placed around it. The
+     positions are spread to opposite edges of the scene so a 2-year-old can
+     tell them apart even on a 390px phone (4 cards in a row). */
+  .card .art.treasure-scene {
+    position: relative;
+    display: block;
+    width: 88%;
+    aspect-ratio: 1;
+    font-size: clamp(56px, 15vw, 132px);
+  }
+  .treasure-scene .scene-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: .68em;
+    line-height: 1;
+    z-index: 1;
+  }
+  .treasure-scene .scene-treasure {
+    position: absolute;
+    font-size: .48em;
+    line-height: 1;
+    z-index: 2;
+    filter: drop-shadow(0 3px 3px rgba(90, 60, 40, .18));
+  }
+  /* on: clearly above the box. inside: centred, overlapping the box.
+     under: clearly below the box. behind: smaller, peeking out from the
+     top-right, half hidden behind the box. in_front: big, overlapping the
+     front-bottom of the box. next_to: to the right, at the same height. */
+  .treasure-scene .treasure-on { left: 50%; top: 0; transform: translateX(-50%); }
+  .treasure-scene .treasure-inside { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: .42em; }
+  .treasure-scene .treasure-under { left: 50%; top: 76%; transform: translateX(-50%); }
+  .treasure-scene .treasure-behind { left: 64%; top: 2%; font-size: .36em; z-index: 0; }
+  .treasure-scene .treasure-in_front { left: 50%; top: 56%; transform: translateX(-50%); font-size: .56em; }
+  .treasure-scene .treasure-next_to { left: 80%; top: 50%; transform: translateY(-50%); }
+  /* Colour / size adjectives reuse the combo cues on the treasure itself:
+     a coloured disc behind it, or a bigger / smaller picture. */
+  .treasure-scene .scene-treasure.combo-red,
+  .treasure-scene .scene-treasure.combo-blue,
+  .treasure-scene .scene-treasure.combo-yellow {
+    border-radius: 50%;
+    padding: .28em;
+    border: 4px solid;
+  }
+  .treasure-scene .scene-treasure.combo-red { background: #ef7d5c; border-color: #d94e28; }
+  .treasure-scene .scene-treasure.combo-blue { background: #6ea8ec; border-color: #2f7fd0; }
+  .treasure-scene .scene-treasure.combo-yellow { background: #f6c945; border-color: #d9a400; }
+  .treasure-scene .scene-treasure.combo-big { font-size: .62em; }
+  .treasure-scene .scene-treasure.combo-small { font-size: .3em; }
+  .card:has(.treasure-scene .combo-red)::before,
+  .card:has(.treasure-scene .combo-blue)::before,
+  .card:has(.treasure-scene .combo-yellow)::before { background: transparent; }
   .check-count {
     padding: 4px 11px;
     border-radius: 999px;

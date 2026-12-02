@@ -1,6 +1,7 @@
 /* Momo Word Basket — audio playback, TTS fallback, sound effects. */
 
 import { settings, state, promptFor } from './state.js';
+import { treasurePromptFor } from './data.js';
 import { $ } from './util.js';
 
 /* ---------------- audio ---------------- */
@@ -153,7 +154,10 @@ export function prefetchSession(queue, kind) {
   var files = [];
   var langs = {};
   queue.forEach(function (item) {
-    if (item.combo) {
+    if (item.treasure) {
+      files.push(treasurePromptFor(item).file + '.mp3');
+      files.push(item.lang + '/' + item.noun + '_praise.mp3');
+    } else if (item.combo) {
       files.push(item.lang + '/combo_' + item.combo + '.mp3');
       files.push(item.lang + '/' + item.noun + '_praise.mp3');
     } else {
