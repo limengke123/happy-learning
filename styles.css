@@ -203,6 +203,15 @@
     color: var(--muted);
     font-weight: 600;
   }
+  /* 首页版本号：小圆章样式，改界面时和 sw.js 的 VERSION 一起加一。 */
+  .app-version {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(58, 42, 30, .06);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
   .install-btn {
     padding: 6px 12px;
     border-radius: 999px;
