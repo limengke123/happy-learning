@@ -1,6 +1,6 @@
 /* Momo Word Basket — settings + spaced-repetition progress state. */
 
-import { WORDS, BY_ID, PACK_BY_ID, POS, PACKS, LANGS, KEY, COMBO_BY_ID } from './data.js';
+import { WORDS, BY_ID, PACK_BY_ID, POS, PACKS, LANGS, KEY, COMBO_BY_ID, TREASURE_BY_ID } from './data.js';
 import { blank } from './util.js';
 
 function load() {
@@ -87,6 +87,21 @@ function normalize(p) {
     played: Math.max(0, Number(comboRaw.played) || 0),
     correct: Math.max(0, Number(comboRaw.correct) || 0),
     seen: comboSeen
+  };
+
+  // Treasure Hunt keeps its own counters, exactly like combo: played counts
+  // rounds started, correct counts first-try answers, seen counts correct
+  // answers per mission. The word SRS above is never touched by it.
+  var treasureRaw = p.treasure && typeof p.treasure === 'object' ? p.treasure : {};
+  var treasureSeen = {};
+  var rawTreasureSeen = treasureRaw.seen && typeof treasureRaw.seen === 'object' ? treasureRaw.seen : {};
+  Object.keys(rawTreasureSeen).forEach(function (id) {
+    if (TREASURE_BY_ID[id]) treasureSeen[id] = Math.max(0, Number(rawTreasureSeen[id]) || 0);
+  });
+  p.treasure = {
+    played: Math.max(0, Number(treasureRaw.played) || 0),
+    correct: Math.max(0, Number(treasureRaw.correct) || 0),
+    seen: treasureSeen
   };
   return p;
 }

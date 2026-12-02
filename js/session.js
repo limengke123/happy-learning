@@ -1,6 +1,6 @@
 /* Momo Word Basket — round building (pick words, foils, scheduling). */
 
-import { WORDS, BY_ID, PACK_BY_ID, PACKS, LANGS, CONFUSE, INTERVALS, COMBOS, COMBO_NOUNS, packWordList } from './data.js';
+import { WORDS, BY_ID, PACK_BY_ID, PACKS, LANGS, CONFUSE, INTERVALS, COMBOS, COMBO_NOUNS, TREASURES, packWordList } from './data.js';
 import { shuffle, todayKey } from './util.js';
 import { settings, progress, save, levelFor, foilCount, pickVariant, getRec, activeWords } from './state.js';
 
@@ -257,6 +257,65 @@ export function buildComboSession() {
 
   var s = sessionBase(progress.sessions + 1);
   s.kind = 'combo';
+  s.queue = queue;
+  s.breakAt = 0;
+  return s;
+}
+
+/* ---------------- treasure hunt (noun + adjective + position) ---------------- */
+
+// Foils are the same treasure in other positions: the four cards of one
+// question differ ONLY in where the treasure is relative to the box, so
+// the child must hear the position word to pick the right card.
+var TREASURE_POSITIONS = ['on', 'inside', 'under', 'in_front', 'behind', 'next_to'];
+function treasureFoils(t, n) {
+  var picked = [];
+  shuffle(TREASURE_POSITIONS.filter(function (p) { return p !== t.pos; })).forEach(function (p) {
+    if (picked.length < n) picked.push(t.noun + ':' + p);
+  });
+  return picked;
+}
+
+export function buildTreasureSession() {
+  var mode = settings.mode;
+  var seen = progress.treasure.seen;
+  var unseen = shuffle(TREASURES.filter(function (t) { return !seen[t.id]; }));
+  var seenList = shuffle(TREASURES.filter(function (t) { return seen[t.id]; }));
+
+  // 5 missions per round: 2 new + 3 review. When fewer than 3 have been
+  // seen yet, unseen missions fill the round instead.
+  var picked = [];
+  unseen.forEach(function (t) { if (picked.length < 2) picked.push(t); });
+  seenList.forEach(function (t) { if (picked.length < 5) picked.push(t); });
+  unseen.forEach(function (t) { if (picked.length < 5 && picked.indexOf(t) < 0) picked.push(t); });
+  seenList.forEach(function (t) { if (picked.length < 5 && picked.indexOf(t) < 0) picked.push(t); });
+  shuffle(picked);
+
+  var langs;
+  if (mode === 'both') {
+    langs = shuffle(['en', 'en', 'en', 'fr', 'fr']);
+  } else {
+    langs = picked.map(function () { return mode; });
+  }
+  var queue = picked.map(function (t, i) {
+    return {
+      id: t.noun + ':' + t.pos,
+      treasure: t.id,
+      noun: t.noun,
+      adj: t.adj,
+      pos: t.pos,
+      lang: langs[i],
+      foils: treasureFoils(t, foilCount())
+    };
+  });
+
+  // Treasure rounds do not touch the word SRS: no sessions counter, no
+  // recent list, no due dates. Only the separate progress.treasure counters.
+  progress.treasure.played++;
+  save();
+
+  var s = sessionBase(progress.sessions + 1);
+  s.kind = 'treasure';
   s.queue = queue;
   s.breakAt = 0;
   return s;

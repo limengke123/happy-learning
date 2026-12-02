@@ -75,6 +75,10 @@ def build_jobs(data):
             jobs.append((lang, action["id"], action[lang], RATES[lang]))
         for combo in data.get("combos", []):
             jobs.append((lang, f"combo_{combo['id']}", combo[lang], RATES[lang]))
+        for treasure in data.get("treasures", []):
+            jobs.append((lang, f"treasure_{treasure['id']}", treasure[lang]["short"], RATES[lang]))
+            # Long clues are longer; read them a little brisker.
+            jobs.append((lang, f"treasure_{treasure['id']}2", treasure[lang]["long"], "-8%"))
         for name, phrases in GENERIC.items():
             jobs.append((lang, name, phrases[lang], RATES[lang]))
     return jobs
