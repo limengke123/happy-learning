@@ -5348,6 +5348,566 @@ window.MOMO_DATA = {
           ]
         }
       }
+    },
+    {
+      "id": "one",
+      "emoji": "1️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "one",
+        "praise": "One! Well done!",
+        "prompts": [
+          "One. Find the one.",
+          "It comes after zero and before two. Find the one.",
+          "This is the very first number. Hold up a single finger and you can count it. It comes right before two. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is the first number, before two. Find the one."
+          ],
+          "3": [
+            "Hold up just a single finger. That is how many this number means. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un",
+        "praise": "Un ! Bravo !",
+        "prompts": [
+          "Un. Trouve le chiffre un.",
+          "Il vient après zéro et avant deux. Trouve le chiffre un.",
+          "C'est le tout premier chiffre. On le montre avec le premier doigt, et il vient avant deux. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est le premier chiffre, avant deux. Trouve le chiffre un."
+          ],
+          "3": [
+            "Quand on compte, c'est par ce chiffre que tout commence. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "two",
+      "emoji": "2️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "two",
+        "praise": "Two! Well done!",
+        "prompts": [
+          "Two. Find the two.",
+          "It comes after one and before three. Find the two.",
+          "This number means a pair, like your eyes or your shoes. Hold up a finger on each hand and you have it. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is a pair, like your eyes. Find the two."
+          ],
+          "3": [
+            "You have a pair of them: eyes, ears, hands and feet. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "deux",
+        "praise": "Deux ! Bravo !",
+        "prompts": [
+          "Deux. Trouve le chiffre deux.",
+          "Il vient après un et avant trois. Trouve le chiffre deux.",
+          "C'est le chiffre d'une paire, comme tes yeux ou tes chaussures. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est une paire, comme tes yeux. Trouve le chiffre deux."
+          ],
+          "3": [
+            "On en a une paire : les yeux, les oreilles, les mains et les pieds. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "three",
+      "emoji": "3️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "three",
+        "praise": "Three! Well done!",
+        "prompts": [
+          "Three. Find the three.",
+          "It comes after two and before four. Find the three.",
+          "This number is one more than two. A tricycle has this many wheels, and so does a triangle have corners. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "A triangle has this many corners. Find the three."
+          ],
+          "3": [
+            "Count the wheels on a tricycle, or the corners of a triangle. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "trois",
+        "praise": "Trois ! Bravo !",
+        "prompts": [
+          "Trois. Trouve le chiffre trois.",
+          "Il vient après deux et avant quatre. Trouve le chiffre trois.",
+          "C'est un de plus que deux. Un tricycle a ce nombre de roues, et un triangle a ce nombre de coins. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Un triangle a ce nombre de coins. Trouve le chiffre trois."
+          ],
+          "3": [
+            "Compte les roues d'un tricycle, ou les coins d'un triangle. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "four",
+      "emoji": "4️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "four",
+        "praise": "Four! Well done!",
+        "prompts": [
+          "Four. Find the four.",
+          "It comes after three and before five. Find the four.",
+          "This number is how many legs a table has, and how many wheels a car has. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "A car has this many wheels. Find the four."
+          ],
+          "3": [
+            "Count the legs of a table, or the wheels of a car. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "quatre",
+        "praise": "Quatre ! Bravo !",
+        "prompts": [
+          "Quatre. Trouve le chiffre quatre.",
+          "Il vient après trois et avant cinq. Trouve le chiffre quatre.",
+          "C'est le nombre de pieds d'une table, et de roues d'une voiture. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Une voiture a ce nombre de roues. Trouve le chiffre quatre."
+          ],
+          "3": [
+            "Compte les pieds d'une table, ou les roues d'une voiture. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "five",
+      "emoji": "5️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "five",
+        "praise": "Five! Well done!",
+        "prompts": [
+          "Five. Find the five.",
+          "It comes after four and before six. Find the five.",
+          "This number is how many fingers you have on one hand. Hold up your whole hand and count them. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "You have this many fingers on one hand. Find the five."
+          ],
+          "3": [
+            "Hold up one hand and count all the fingers. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "cinq",
+        "praise": "Cinq ! Bravo !",
+        "prompts": [
+          "Cinq. Trouve le chiffre cinq.",
+          "Il vient après quatre et avant six. Trouve le chiffre cinq.",
+          "C'est le nombre de doigts sur une main. Lève toute la main et compte-les. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Tu as ce nombre de doigts sur une main. Trouve le chiffre cinq."
+          ],
+          "3": [
+            "Lève une main et compte tous les doigts. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "six",
+      "emoji": "6️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "six",
+        "praise": "Six! Well done!",
+        "prompts": [
+          "Six. Find the six.",
+          "It comes after five and before seven. Find the six.",
+          "This number is one more than five. An insect has this many legs, and a honeycomb cell has this many sides. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "An insect has this many legs. Find the six."
+          ],
+          "3": [
+            "Count the legs of an ant, or the sides of a honeycomb cell. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "six",
+        "praise": "Six ! Bravo !",
+        "prompts": [
+          "Six. Trouve le chiffre six.",
+          "Il vient après cinq et avant sept. Trouve le chiffre six.",
+          "C'est un de plus que cinq. Un insecte a ce nombre de pattes. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Un insecte a ce nombre de pattes. Trouve le chiffre six."
+          ],
+          "3": [
+            "Compte les pattes d'une fourmi. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "seven",
+      "emoji": "7️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "seven",
+        "praise": "Seven! Well done!",
+        "prompts": [
+          "Seven. Find the seven.",
+          "It comes after six and before eight. Find the seven.",
+          "This number is how many days there are in a week. Count them: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "There are this many days in a week. Find the seven."
+          ],
+          "3": [
+            "Count the days of the week, from Monday to Sunday. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "sept",
+        "praise": "Sept ! Bravo !",
+        "prompts": [
+          "Sept. Trouve le chiffre sept.",
+          "Il vient après six et avant huit. Trouve le chiffre sept.",
+          "C'est le nombre de jours dans une semaine. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il y a ce nombre de jours dans une semaine. Trouve le chiffre sept."
+          ],
+          "3": [
+            "Compte les jours de la semaine, de lundi à dimanche. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "eight",
+      "emoji": "8️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "eight",
+        "praise": "Eight! Well done!",
+        "prompts": [
+          "Eight. Find the eight.",
+          "It comes after seven and before nine. Find the eight.",
+          "This number is how many legs a spider has. Count them all, two by two. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "A spider has this many legs. Find the eight."
+          ],
+          "3": [
+            "Count the legs of a spider, two by two. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "huit",
+        "praise": "Huit ! Bravo !",
+        "prompts": [
+          "Huit. Trouve le chiffre huit.",
+          "Il vient après sept et avant neuf. Trouve le chiffre huit.",
+          "C'est le nombre de pattes d'une araignée. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Une araignée a ce nombre de pattes. Trouve le chiffre huit."
+          ],
+          "3": [
+            "Compte les pattes d'une araignée, deux par deux. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "nine",
+      "emoji": "9️⃣",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "nine",
+        "praise": "Nine! Well done!",
+        "prompts": [
+          "Nine. Find the nine.",
+          "It comes after eight and before ten. Find the nine.",
+          "This number is one less than ten. Hold up all your fingers, then put one finger down, and this is what is left. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "It is one less than ten. Find the nine."
+          ],
+          "3": [
+            "Hold up ten fingers, then put one down. What is left? Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "neuf",
+        "praise": "Neuf ! Bravo !",
+        "prompts": [
+          "Neuf. Trouve le chiffre neuf.",
+          "Il vient après huit et avant dix. Trouve le chiffre neuf.",
+          "C'est un de moins que dix. Lève tous tes doigts, puis baisse-en un, et c'est ce qui reste. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est un de moins que dix. Trouve le chiffre neuf."
+          ],
+          "3": [
+            "Lève dix doigts, puis baisse-en un. Qu'est-ce qui reste ? Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "ten",
+      "emoji": "🔟",
+      "cat": "numbers",
+      "pos": "noun",
+      "en": {
+        "phrase": "ten",
+        "praise": "Ten! Well done!",
+        "prompts": [
+          "Ten. Find the ten.",
+          "It comes after nine. Find the ten.",
+          "This number is how many fingers you have on both hands together. Hold them all up and count to the end. Which number is it?"
+        ],
+        "alts": {
+          "2": [
+            "You have this many fingers on both hands. Find the ten."
+          ],
+          "3": [
+            "Hold up both hands and count all your fingers. Which number is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "dix",
+        "praise": "Dix ! Bravo !",
+        "prompts": [
+          "Dix. Trouve le chiffre dix.",
+          "Il vient après neuf. Trouve le chiffre dix.",
+          "C'est le nombre de doigts sur tes deux mains ensemble. Lève-les tous et compte jusqu'au bout. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Tu as ce nombre de doigts sur tes deux mains. Trouve le chiffre dix."
+          ],
+          "3": [
+            "Lève tes deux mains et compte tous tes doigts. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "mama",
+      "emoji": "👩",
+      "cat": "family",
+      "pos": "noun",
+      "en": {
+        "phrase": "mama",
+        "praise": "Mama! Well done!",
+        "prompts": [
+          "Mama. Find mama.",
+          "She takes care of you and gives you hugs. Find mama.",
+          "She is the one who reads you stories at bedtime and kisses you good night. She loves you more than anything. Who is it?"
+        ],
+        "alts": {
+          "2": [
+            "She gives you hugs and reads you stories. Find mama."
+          ],
+          "3": [
+            "She makes your food, sings to you, and holds you when you are sad. Who is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "maman",
+        "praise": "Maman ! Bravo !",
+        "prompts": [
+          "Maman. Trouve maman.",
+          "Elle s'occupe de toi et te fait des câlins. Trouve maman.",
+          "C'est elle qui te lit des histoires le soir et te fait un bisou pour dormir. Elle t'aime plus que tout. Qui est-ce ?"
+        ],
+        "alts": {
+          "2": [
+            "Elle te fait des câlins et te lit des histoires. Trouve maman."
+          ],
+          "3": [
+            "Elle prépare tes repas, te chante des chansons et te prend dans ses bras. Qui est-ce ?"
+          ]
+        }
+      }
+    },
+    {
+      "id": "papa",
+      "emoji": "👨",
+      "cat": "family",
+      "pos": "noun",
+      "en": {
+        "phrase": "papa",
+        "praise": "Papa! Well done!",
+        "prompts": [
+          "Papa. Find papa.",
+          "He plays with you and lifts you up high. Find papa.",
+          "He is the one who throws you in the air and catches you, and reads with you on the sofa. Who is it?"
+        ],
+        "alts": {
+          "2": [
+            "He lifts you up high and plays with you. Find papa."
+          ],
+          "3": [
+            "He takes you to the park and pushes you on the swing. Who is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "papa",
+        "praise": "Papa ! Bravo !",
+        "prompts": [
+          "Papa. Trouve papa.",
+          "Il joue avec toi et te soulève très haut. Trouve papa.",
+          "C'est lui qui te lance en l'air et te rattrape, et qui lit avec toi sur le canapé. Qui est-ce ?"
+        ],
+        "alts": {
+          "2": [
+            "Il te soulève très haut et joue avec toi. Trouve papa."
+          ],
+          "3": [
+            "Il t'emmène au parc et te pousse sur la balançoire. Qui est-ce ?"
+          ]
+        }
+      }
+    },
+    {
+      "id": "grandma",
+      "emoji": "👵",
+      "cat": "family",
+      "pos": "noun",
+      "en": {
+        "phrase": "grandma",
+        "praise": "Grandma! Well done!",
+        "prompts": [
+          "Grandma. Find grandma.",
+          "She is mama's mama, and she bakes cookies for you. Find grandma.",
+          "She is your mama's mama. She tells you old stories, bakes sweet cakes, and always has a warm hug for you. Who is it?"
+        ],
+        "alts": {
+          "2": [
+            "She is mama's mama and she bakes cookies. Find grandma."
+          ],
+          "3": [
+            "She tells old stories and bakes sweet cakes for you. Who is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "mamie",
+        "praise": "Mamie ! Bravo !",
+        "prompts": [
+          "Mamie. Trouve mamie.",
+          "C'est la maman de maman, et elle te fait des gâteaux. Trouve mamie.",
+          "C'est la maman de ta maman. Elle te raconte des histoires, fait de bons gâteaux et a toujours un gros câlin pour toi. Qui est-ce ?"
+        ],
+        "alts": {
+          "2": [
+            "C'est la maman de maman et elle fait des gâteaux. Trouve mamie."
+          ],
+          "3": [
+            "Elle raconte des histoires et fait de bons gâteaux pour toi. Qui est-ce ?"
+          ]
+        }
+      }
+    },
+    {
+      "id": "grandpa",
+      "emoji": "👴",
+      "cat": "family",
+      "pos": "noun",
+      "en": {
+        "phrase": "grandpa",
+        "praise": "Grandpa! Well done!",
+        "prompts": [
+          "Grandpa. Find grandpa.",
+          "He is papa's papa, and he takes you for walks. Find grandpa.",
+          "He is your papa's papa. He walks with you in the park, shows you birds and trees, and tells you funny stories. Who is it?"
+        ],
+        "alts": {
+          "2": [
+            "He is papa's papa and he takes you for walks. Find grandpa."
+          ],
+          "3": [
+            "He shows you birds and trees in the park, and tells funny stories. Who is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "papi",
+        "praise": "Papi ! Bravo !",
+        "prompts": [
+          "Papi. Trouve papi.",
+          "C'est le papa de papa, et il t'emmène te promener. Trouve papi.",
+          "C'est le papa de ton papa. Il se promène avec toi au parc, te montre les oiseaux et les arbres, et raconte des histoires drôles. Qui est-ce ?"
+        ],
+        "alts": {
+          "2": [
+            "C'est le papa de papa et il t'emmène te promener. Trouve papi."
+          ],
+          "3": [
+            "Il te montre les oiseaux et les arbres au parc, et raconte des histoires drôles. Qui est-ce ?"
+          ]
+        }
+      }
     }
   ],
   "combos": [
