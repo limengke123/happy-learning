@@ -251,8 +251,11 @@ export function buildComboSession() {
   });
 
   // Combo rounds do not touch the word SRS: no sessions counter, no recent
-  // list, no due dates. Only the separate progress.combo counters move.
+  // list, no due dates. Only the separate progress.combo counters move —
+  // plus the daily "today" counter, so the home screen counts every round.
   progress.combo.played++;
+  var key = todayKey();
+  progress.days[key] = (progress.days[key] || 0) + 1;
   save();
 
   var s = sessionBase(progress.sessions + 1);
@@ -310,8 +313,11 @@ export function buildTreasureSession() {
   });
 
   // Treasure rounds do not touch the word SRS: no sessions counter, no
-  // recent list, no due dates. Only the separate progress.treasure counters.
+  // recent list, no due dates. Only the separate progress.treasure counters —
+  // plus the daily "today" counter, so the home screen counts every round.
   progress.treasure.played++;
+  var key = todayKey();
+  progress.days[key] = (progress.days[key] || 0) + 1;
   save();
 
   var s = sessionBase(progress.sessions + 1);
