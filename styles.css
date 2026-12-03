@@ -797,7 +797,7 @@
   .treasure-scene .treasure-on { left: 50%; top: 0; transform: translateX(-50%); }
   .treasure-scene .treasure-inside { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: .34em; }
   .treasure-scene .treasure-under { left: 50%; top: 88%; transform: translateX(-50%); }
-  .treasure-scene .treasure-behind { left: 57%; top: 42%; transform: translate(-50%, -50%); font-size: .44em; z-index: 0; }
+  .treasure-scene .treasure-behind { left: 67%; top: 29%; transform: translate(-50%, -50%); font-size: .44em; z-index: 0; }
   .treasure-scene .treasure-in_front { left: 50%; top: 60%; transform: translateX(-50%); font-size: .56em; }
   .treasure-scene .treasure-next_to { left: 80%; top: 50%; transform: translateY(-50%); }
   /* Colour / size adjectives reuse the combo cues on the treasure itself:
