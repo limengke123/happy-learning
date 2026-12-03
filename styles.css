@@ -795,10 +795,10 @@
      top-right, half hidden behind the box. in_front: big, overlapping the
      front-bottom of the box. next_to: to the right, at the same height. */
   .treasure-scene .treasure-on { left: 50%; top: 0; transform: translateX(-50%); }
-  .treasure-scene .treasure-inside { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: .42em; }
+  .treasure-scene .treasure-inside { left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: .34em; }
   .treasure-scene .treasure-under { left: 50%; top: 88%; transform: translateX(-50%); }
   .treasure-scene .treasure-behind { left: 64%; top: 30%; font-size: .36em; z-index: 0; }
-  .treasure-scene .treasure-in_front { left: 50%; top: 56%; transform: translateX(-50%); font-size: .56em; }
+  .treasure-scene .treasure-in_front { left: 50%; top: 60%; transform: translateX(-50%); font-size: .56em; }
   .treasure-scene .treasure-next_to { left: 80%; top: 50%; transform: translateY(-50%); }
   /* Colour / size adjectives reuse the combo cues on the treasure itself:
      a coloured disc behind it, or a bigger / smaller picture. */
