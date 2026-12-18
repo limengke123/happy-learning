@@ -5908,6 +5908,326 @@ window.MOMO_DATA = {
           ]
         }
       }
+    },
+    {
+      "id": "christmas_tree",
+      "emoji": "🎄",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a Christmas tree",
+        "praise": "A Christmas tree! Well done!",
+        "prompts": [
+          "A Christmas tree. Find the Christmas tree.",
+          "It's green and tall, with lights and a star on top. Find the Christmas tree.",
+          "It is tall and green, and it stands in the house in winter. It has lights, shiny balls and a star on top, and there are boxes under it. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It's green with lights and shiny balls. Find the Christmas tree."
+          ],
+          "3": [
+            "In winter it stands in the house, tall and green, with lights all over it. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un sapin de Noël",
+        "praise": "Un sapin de Noël ! Bravo !",
+        "prompts": [
+          "Un sapin de Noël. Trouve le sapin de Noël.",
+          "C'est un arbre vert avec des lumières et une étoile. Trouve le sapin de Noël.",
+          "Il est grand et vert, et il est dans la maison en hiver. Il a des lumières, des boules brillantes et une étoile en haut. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il est vert avec des lumières et des boules. Trouve le sapin de Noël."
+          ],
+          "3": [
+            "En hiver, il est dans la maison, grand et vert, avec des lumières partout. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "santa",
+      "emoji": "🎅",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "Santa",
+        "praise": "Santa! Well done!",
+        "prompts": [
+          "Santa. Find Santa.",
+          "He wears red, has a white beard, and brings gifts. Find Santa.",
+          "He is a kind old man with a big white beard. He wears a red suit, rides in a sleigh, and brings boxes for children at night. Who is it?"
+        ],
+        "alts": {
+          "2": [
+            "He has a white beard and a red suit. Find Santa."
+          ],
+          "3": [
+            "This kind old man brings boxes for children at night. He has a big white beard. Who is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "le Père Noël",
+        "praise": "Le Père Noël ! Bravo !",
+        "prompts": [
+          "Le Père Noël. Trouve le Père Noël.",
+          "Il porte du rouge, il a une barbe blanche et il apporte des cadeaux. Trouve le Père Noël.",
+          "C'est un gentil vieil homme avec une grande barbe blanche. Il porte un costume rouge et il apporte des boîtes aux enfants la nuit. Qui est-ce ?"
+        ],
+        "alts": {
+          "2": [
+            "Il a une barbe blanche et un costume rouge. Trouve le Père Noël."
+          ],
+          "3": [
+            "Ce gentil vieil homme apporte des boîtes aux enfants la nuit. Qui est-ce ?"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reindeer",
+      "emoji": "🦌",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a reindeer",
+        "praise": "A reindeer! Well done!",
+        "prompts": [
+          "A reindeer. Find the reindeer.",
+          "It has big antlers and pulls Santa's sleigh. Find the reindeer.",
+          "It is a brown animal with big antlers on its head. It can run in the snow and pull a sleigh through the sky. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It has big antlers and runs in the snow. Find the reindeer."
+          ],
+          "3": [
+            "This brown animal has big antlers and pulls a sleigh. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un renne",
+        "praise": "Un renne ! Bravo !",
+        "prompts": [
+          "Un renne. Trouve le renne.",
+          "Il a de grands bois et il tire le traîneau du Père Noël. Trouve le renne.",
+          "C'est un animal marron avec de grands bois sur la tête. Il court dans la neige et tire un traîneau dans le ciel. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il a de grands bois et court dans la neige. Trouve le renne."
+          ],
+          "3": [
+            "Cet animal marron a de grands bois et tire un traîneau. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "snowman",
+      "emoji": "⛄",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a snowman",
+        "praise": "A snowman! Well done!",
+        "prompts": [
+          "A snowman. Find the snowman.",
+          "It's made of snow, with a carrot nose. Find the snowman.",
+          "It is made of snow, round and white, with a carrot for a nose. It wears a scarf and smiles, but it melts when the sun is warm. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It's round and white, with a carrot nose. Find the snowman."
+          ],
+          "3": [
+            "This round white friend is made of snow and wears a scarf. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un bonhomme de neige",
+        "praise": "Un bonhomme de neige ! Bravo !",
+        "prompts": [
+          "Un bonhomme de neige. Trouve le bonhomme de neige.",
+          "Il est fait de neige, avec un nez en carotte. Trouve le bonhomme de neige.",
+          "Il est rond et blanc, avec un nez en carotte et une écharpe. Il sourit, mais il fond quand le soleil chauffe. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Il est rond et blanc, avec un nez en carotte. Trouve le bonhomme de neige."
+          ],
+          "3": [
+            "Cet ami rond et blanc porte une écharpe et sourit. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "gift",
+      "emoji": "🎁",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a gift",
+        "praise": "A gift! Well done!",
+        "prompts": [
+          "A gift. Find the gift.",
+          "It's in a box with a ribbon, and you open it. Find the gift.",
+          "It is a box with a ribbon on top, and there is a surprise inside. You open it and smile. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It's a box with a ribbon and a surprise inside. Find the gift."
+          ],
+          "3": [
+            "Someone wrapped this box for you, with a ribbon on top. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "un cadeau",
+        "praise": "Un cadeau ! Bravo !",
+        "prompts": [
+          "Un cadeau. Trouve le cadeau.",
+          "C'est dans une boîte avec un ruban, et on l'ouvre. Trouve le cadeau.",
+          "C'est une boîte avec un ruban dessus, et il y a une surprise dedans. On l'ouvre et on sourit. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "C'est une boîte avec un ruban et une surprise dedans. Trouve le cadeau."
+          ],
+          "3": [
+            "Quelqu'un a emballé cette boîte pour toi, avec un ruban dessus. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "bell",
+      "emoji": "🔔",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a bell",
+        "praise": "A bell! Well done!",
+        "prompts": [
+          "A bell. Find the bell.",
+          "It's small and gold, and it goes ding-ding. Find the bell.",
+          "It is small and gold, and it makes a happy ding-ding sound when you shake it. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "It goes ding-ding when you shake it. Find the bell."
+          ],
+          "3": [
+            "Shake this small gold thing and it sings ding-ding. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "une clochette",
+        "praise": "Une clochette ! Bravo !",
+        "prompts": [
+          "Une clochette. Trouve la clochette.",
+          "Elle est petite et dorée, et elle fait ding-ding. Trouve la clochette.",
+          "Elle est petite et dorée, et elle fait un joli ding-ding quand on la secoue. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Elle fait ding-ding quand on la secoue. Trouve la clochette."
+          ],
+          "3": [
+            "Secoue cette petite chose dorée et elle chante ding-ding. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "candle",
+      "emoji": "🕯️",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a candle",
+        "praise": "A candle! Well done!",
+        "prompts": [
+          "A candle. Find the candle.",
+          "It has a little flame that shines. Find the candle.",
+          "It has a little flame that shines in the dark. It is made of wax and it gets smaller and smaller. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "Its little flame shines in the dark. Find the candle."
+          ],
+          "3": [
+            "This little flame shines and dances in the dark. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "une bougie",
+        "praise": "Une bougie ! Bravo !",
+        "prompts": [
+          "Une bougie. Trouve la bougie.",
+          "Elle a une petite flamme qui brille. Trouve la bougie.",
+          "Elle a une petite flamme qui brille dans le noir. Elle est en cire et elle devient de plus en plus petite. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "Sa petite flamme brille dans le noir. Trouve la bougie."
+          ],
+          "3": [
+            "Cette petite flamme brille et danse dans le noir. Trouve la bonne image."
+          ]
+        }
+      }
+    },
+    {
+      "id": "stocking",
+      "emoji": "🧦",
+      "cat": "christmas",
+      "pos": "noun",
+      "en": {
+        "phrase": "a stocking",
+        "praise": "A stocking! Well done!",
+        "prompts": [
+          "A stocking. Find the stocking.",
+          "You hang it up and find a surprise inside. Find the stocking.",
+          "You hang it up by the fire at night, and in the morning there is a surprise inside it. Which one is it?"
+        ],
+        "alts": {
+          "2": [
+            "You hang it up and look inside for a surprise. Find the stocking."
+          ],
+          "3": [
+            "Hang this up at night and find a surprise inside in the morning. Which one is it?"
+          ]
+        }
+      },
+      "fr": {
+        "phrase": "une chaussette de Noël",
+        "praise": "Une chaussette de Noël ! Bravo !",
+        "prompts": [
+          "Une chaussette de Noël. Trouve la chaussette de Noël.",
+          "On l'accroche et on trouve une surprise dedans. Trouve la chaussette de Noël.",
+          "On l'accroche près du feu le soir, et le matin il y a une surprise dedans. Trouve la bonne image."
+        ],
+        "alts": {
+          "2": [
+            "On l'accroche et on regarde dedans pour une surprise. Trouve la chaussette de Noël."
+          ],
+          "3": [
+            "Accroche-la le soir et trouve une surprise dedans le matin. Trouve la bonne image."
+          ]
+        }
+      }
     }
   ],
   "combos": [
